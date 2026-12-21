@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#5A1021">
+
+  <title>Mis XV Años — Invitación</title>
+
+  <!-- Etiquetas de vista previa para compartir en WhatsApp (se completarán en Etapa 5) -->
+  <meta property="og:title" content="Mis XV Años — Invitación">
+  <meta property="og:description" content="Toca el sobre para abrir tu invitación especial.">
+  <meta property="og:type" content="website">
+  <!-- <meta property="og:image" content="https://TU-USUARIO.github.io/invitacion-xv/assets/img/portada.jpg"> -->
+
+  <!-- Tipografías gratuitas de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="is-locked">
+
+  <!-- Reproductor de audio (la ruta se carga desde config.js) -->
+  <audio id="bg-music" preload="auto" loop></audio>
+
+  <!-- =====================================================================
+       PANTALLA INICIAL: SOBRE INTERACTIVO
+       ===================================================================== -->
+  <div class="envelope-overlay" id="envelope-overlay" role="dialog" aria-modal="true" aria-label="Sobre de invitación">
+    <div class="sparkles-layer" id="sparkles-layer" aria-hidden="true"></div>
+
+    <div class="envelope-stage">
+      <div class="envelope" id="envelope" tabindex="0" role="button" aria-label="Toca el sobre para abrir la invitación">
+
+        <!-- Pared trasera del sobre -->
+        <div class="env-back" aria-hidden="true"></div>
+
+        <!-- Tarjeta interior que se asoma al abrir -->
+        <div class="env-card-peek" aria-hidden="true">
+          <div class="peek-inner">
+            <span class="peek-label" id="peek-label">Mis XV Años</span>
+            <p class="peek-name" id="peek-name">[Nombre de la quinceañera]</p>
+            <span class="peek-line"></span>
+            <span class="peek-sub" id="peek-sub">[Fecha del evento]</span>
+          </div>
+        </div>
+
+        <!-- Pliegues frontales (izquierdo, derecho e inferior) con costuras doradas -->
+        <div class="env-front" aria-hidden="true">
+          <div class="fold fold-left"></div>
+          <div class="fold fold-right"></div>
+          <div class="fold fold-bottom"></div>
+          <svg class="env-seams" viewBox="0 0 300 400" preserveAspectRatio="none">
+            <rect x="4" y="4" width="292" height="392" rx="4" fill="none" stroke="#C9A24B" stroke-width="1" opacity="0.45"/>
+            <path d="M 0,400 L 150,192 L 300,400" fill="none" stroke="#E6CA85" stroke-width="1.2" opacity="0.55"/>
+            <path d="M 12,400 L 150,206 L 288,400" fill="none" stroke="#C9A24B" stroke-width="0.9" stroke-dasharray="2 5" opacity="0.45"/>
+          </svg>
+        </div>
+
+        <!-- Solapa superior con bordado estilo charro y forro dorado -->
+        <div class="env-flap" aria-hidden="true">
+          <!-- Cara exterior vino con greca y filigrana dorada -->
+          <div class="flap-face flap-front">
+            <svg class="flap-embroidery" viewBox="0 0 300 220" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#E6CA85"/>
+                  <stop offset="50%" stop-color="#C9A24B"/>
+                  <stop offset="100%" stop-color="#E6CA85"/>
+                </linearGradient>
+              </defs>
+              <!-- Ribete fino exterior -->
+              <path d="M 2,1 L 150,210 L 298,1" fill="none" stroke="url(#goldStroke)" stroke-width="2" opacity="0.9"/>
+              <!-- Punteado tipo chaquira / bordado -->
+              <path d="M 17,2 L 150,190 L 283,2" fill="none" stroke="#E6CA85" stroke-width="2" stroke-dasharray="1.5 7" stroke-linecap="round" opacity="0.85"/>
+              <!-- Filigrana izquierda -->
+              <g fill="none" stroke="url(#goldStroke)" stroke-width="1.4" stroke-linecap="round" opacity="0.88">
+                <path d="M 32,20 C 26,34 40,42 50,33 C 56,28 52,20 46,23"/>
+                <path d="M 52,48 C 46,62 60,72 72,62 C 78,56 74,47 67,51"/>
+                <path d="M 74,78 C 68,94 84,104 95,93 C 102,86 96,77 89,82"/>
+                <path d="M 97,112 C 92,126 107,136 118,125 C 123,120 119,112 112,116"/>
+                <path d="M 122,146 C 118,158 130,165 138,157"/>
+                <circle cx="38" cy="14" r="1.6" fill="#E6CA85"/>
+                <circle cx="62" cy="42" r="1.6" fill="#E6CA85"/>
+                <circle cx="84" cy="72" r="1.6" fill="#E6CA85"/>
+                <circle cx="107" cy="105" r="1.6" fill="#E6CA85"/>
+              </g>
+              <!-- Filigrana derecha (espejo exacto) -->
+              <g transform="translate(300,0) scale(-1,1)" fill="none" stroke="url(#goldStroke)" stroke-width="1.4" stroke-linecap="round" opacity="0.88">
+                <path d="M 32,20 C 26,34 40,42 50,33 C 56,28 52,20 46,23"/>
+                <path d="M 52,48 C 46,62 60,72 72,62 C 78,56 74,47 67,51"/>
+                <path d="M 74,78 C 68,94 84,104 95,93 C 102,86 96,77 89,82"/>
+                <path d="M 97,112 C 92,126 107,136 118,125 C 123,120 119,112 112,116"/>
+                <path d="M 122,146 C 118,158 130,165 138,157"/>
+                <circle cx="38" cy="14" r="1.6" fill="#E6CA85"/>
+                <circle cx="62" cy="42" r="1.6" fill="#E6CA85"/>
+                <circle cx="84" cy="72" r="1.6" fill="#E6CA85"/>
+                <circle cx="107" cy="105" r="1.6" fill="#E6CA85"/>
+              </g>
+            </svg>
+          </div>
+          <!-- Cara interior dorada visible al abrirse la solapa -->
+          <div class="flap-face flap-back"></div>
+        </div>
+
+        <!-- Sello dorado interactivo -->
+        <button type="button" class="env-seal" id="open-envelope-btn" aria-label="Abrir invitación">
+          <svg class="seal-ring" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="35" fill="none" stroke="#6B4C15" stroke-width="1.2" opacity="0.55"/>
+            <circle cx="40" cy="40" r="31" fill="none" stroke="#FFF1C2" stroke-width="1" stroke-dasharray="1.5 4" opacity="0.8"/>
+          </svg>
+          <!-- Estrella ornamental charra (visible si no hay iniciales en config.js) -->
+          <svg class="seal-ornament" id="seal-ornament" viewBox="0 0 80 80" aria-hidden="true">
+            <g fill="#5A1021" opacity="0.82">
+              <path d="M40 16 L43.5 34 L62 40 L43.5 46 L40 64 L36.5 46 L18 40 L36.5 34 Z"/>
+              <path d="M40 24 L42 36 L52 28 L44 38 L56 40 L44 42 L52 52 L42 44 L40 56 L38 44 L28 52 L36 42 L24 40 L36 38 L28 28 L38 36 Z" opacity="0.6"/>
+              <circle cx="40" cy="40" r="4" fill="#F2D98D"/>
+            </g>
+          </svg>
+          <!-- Monograma opcional (visible si llenas inicialesSello en config.js) -->
+          <span class="seal-initials" id="seal-initials" hidden></span>
+        </button>
+
+      </div>
+
+      <p class="env-hint" id="env-hint">Toca el sobre para abrir</p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       INVITACIÓN COMPLETA
+       ===================================================================== -->
+  <main class="page-wrapper" id="invitation-main" aria-hidden="true">
+    <article class="invitation-card">
+
+      <!-- Marco dorado interior -->
+      <div class="card-border-outer" aria-hidden="true"></div>
+      <div class="card-border-inner" aria-hidden="true"></div>
+
+      <!-- 4 esquineros ornamentales estilo bordado charro (SVG simétrico) -->
+      <svg class="corner corner-tl" viewBox="0 0 84 84" aria-hidden="true">
+        <g fill="none" stroke="#C9A24B" stroke-width="1.3" stroke-linecap="round">
+          <path d="M 6,78 L 6,6 L 78,6"/>
+          <path d="M 12,56 C 12,28 28,12 56,12"/>
+          <path d="M 16,40 C 16,24 24,16 40,16"/>
+          <path d="M 22,22 C 30,22 34,30 28,36 C 24,40 16,38 18,30"/>
+          <path d="M 22,22 C 22,30 30,34 36,28 C 40,24 38,16 30,18"/>
+          <circle cx="14" cy="14" r="2.2" fill="#C9A24B"/>
+          <circle cx="62" cy="12" r="1.5" fill="#C9A24B"/>
+          <circle cx="12" cy="62" r="1.5" fill="#C9A24B"/>
+          <path d="M 46,6 C 50,11 54,11 58,6" opacity="0.8"/>
+          <path d="M 6,46 C 11,50 11,54 6,58" opacity="0.8"/>
+        </g>
+      </svg>
+      <svg class="corner corner-tr" viewBox="0 0 84 84" aria-hidden="true">
+        <g fill="none" stroke="#C9A24B" stroke-width="1.3" stroke-linecap="round">
+          <path d="M 6,78 L 6,6 L 78,6"/>
+          <path d="M 12,56 C 12,28 28,12 56,12"/>
+          <path d="M 16,40 C 16,24 24,16 40,16"/>
+          <path d="M 22,22 C 30,22 34,30 28,36 C 24,40 16,38 18,30"/>
+          <path d="M 22,22 C 22,30 30,34 36,28 C 40,24 38,16 30,18"/>
+          <circle cx="14" cy="14" r="2.2" fill="#C9A24B"/>
+          <circle cx="62" cy="12" r="1.5" fill="#C9A24B"/>
+          <circle cx="12" cy="62" r="1.5" fill="#C9A24B"/>
+          <path d="M 46,6 C 50,11 54,11 58,6" opacity="0.8"/>
+          <path d="M 6,46 C 11,50 11,54 6,58" opacity="0.8"/>
+        </g>
+      </svg>
+      <svg class="corner corner-bl" viewBox="0 0 84 84" aria-hidden="true">
+        <g fill="none" stroke="#C9A24B" stroke-width="1.3" stroke-linecap="round">
+          <path d="M 6,78 L 6,6 L 78,6"/>
+          <path d="M 12,56 C 12,28 28,12 56,12"/>
+          <path d="M 16,40 C 16,24 24,16 40,16"/>
+          <path d="M 22,22 C 30,22 34,30 28,36 C 24,40 16,38 18,30"/>
+          <path d="M 22,22 C 22,30 30,34 36,28 C 40,24 38,16 30,18"/>
+          <circle cx="14" cy="14" r="2.2" fill="#C9A24B"/>
+          <circle cx="62" cy="12" r="1.5" fill="#C9A24B"/>
+          <circle cx="12" cy="62" r="1.5" fill="#C9A24B"/>
+          <path d="M 46,6 C 50,11 54,11 58,6" opacity="0.8"/>
+          <path d="M 6,46 C 11,50 11,54 6,58" opacity="0.8"/>
+        </g>
+      </svg>
+      <svg class="corner corner-br" viewBox="0 0 84 84" aria-hidden="true">
+        <g fill="none" stroke="#C9A24B" stroke-width="1.3" stroke-linecap="round">
+          <path d="M 6,78 L 6,6 L 78,6"/>
+          <path d="M 12,56 C 12,28 28,12 56,12"/>
+          <path d="M 16,40 C 16,24 24,16 40,16"/>
+          <path d="M 22,22 C 30,22 34,30 28,36 C 24,40 16,38 18,30"/>
+          <path d="M 22,22 C 22,30 30,34 36,28 C 40,24 38,16 30,18"/>
+          <circle cx="14" cy="14" r="2.2" fill="#C9A24B"/>
+          <circle cx="62" cy="12" r="1.5" fill="#C9A24B"/>
+          <circle cx="12" cy="62" r="1.5" fill="#C9A24B"/>
+          <path d="M 46,6 C 50,11 54,11 58,6" opacity="0.8"/>
+          <path d="M 6,46 C 11,50 11,54 6,58" opacity="0.8"/>
+        </g>
+      </svg>
+
+      <!-- 1. PORTADA -->
+      <header class="card-section hero reveal">
+        <p class="eyebrow" id="etiqueta-superior">Mis XV Años</p>
+        <h1 class="quinceanera-name" id="nombre-quinceanera">[Nombre de la quinceañera]</h1>
+        <p class="hero-date" id="hero-fecha">[Fecha del evento]</p>
+      </header>
+
+      <!-- Divisor ornamental -->
+      <div class="divider reveal" aria-hidden="true">
+        <svg viewBox="0 0 240 28">
+          <line x1="8" y1="14" x2="94" y2="14" stroke="#C9A24B" stroke-width="1"/>
+          <line x1="146" y1="14" x2="232" y2="14" stroke="#C9A24B" stroke-width="1"/>
+          <path d="M120 5 L128 14 L120 23 L112 14 Z" fill="none" stroke="#C9A24B" stroke-width="1.2"/>
+          <circle cx="120" cy="14" r="2.2" fill="#5A1021"/>
+          <path d="M108 14 C103 8 98 10 96 14 C98 18 103 20 108 14" fill="none" stroke="#C9A24B" stroke-width="1"/>
+          <path d="M132 14 C137 8 142 10 144 14 C142 18 137 20 132 14" fill="none" stroke="#C9A24B" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <!-- 2. MENSAJE DE INVITACIÓN Y FAMILIA -->
+      <section class="card-section reveal">
+        <p class="invitation-message" id="mensaje-invitacion"></p>
+
+        <div class="family-block" id="bloque-padres">
+          <p class="section-subtitle" id="titulo-padres"></p>
+          <div class="names-list" id="lista-padres"></div>
+        </div>
+
+        <div class="family-block" id="bloque-padrinos" hidden>
+          <p class="section-subtitle" id="titulo-padrinos"></p>
+          <div class="names-list" id="lista-padrinos"></div>
+        </div>
+      </section>
+
+      <!-- Divisor ornamental -->
+      <div class="divider reveal" aria-hidden="true">
+        <svg viewBox="0 0 240 28">
+          <line x1="8" y1="14" x2="94" y2="14" stroke="#C9A24B" stroke-width="1"/>
+          <line x1="146" y1="14" x2="232" y2="14" stroke="#C9A24B" stroke-width="1"/>
+          <path d="M120 5 L128 14 L120 23 L112 14 Z" fill="none" stroke="#C9A24B" stroke-width="1.2"/>
+          <circle cx="120" cy="14" r="2.2" fill="#5A1021"/>
+          <path d="M108 14 C103 8 98 10 96 14 C98 18 103 20 108 14" fill="none" stroke="#C9A24B" stroke-width="1"/>
+          <path d="M132 14 C137 8 142 10 144 14 C142 18 137 20 132 14" fill="none" stroke="#C9A24B" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <!-- 3. CONTADOR REGRESIVO -->
+      <section class="card-section reveal" aria-label="Cuenta regresiva">
+        <h2 class="section-title">Cuenta Regresiva</h2>
+        <div class="countdown-grid" id="countdown-grid">
+          <div class="countdown-box">
+            <span class="countdown-number" id="cd-days">00</span>
+            <span class="countdown-label">Días</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-number" id="cd-hours">00</span>
+            <span class="countdown-label">Horas</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-number" id="cd-minutes">00</span>
+            <span class="countdown-label">Min</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-number" id="cd-seconds">00</span>
+            <span class="countdown-label">Seg</span>
+          </div>
+        </div>
+        <p class="countdown-status" id="countdown-status"></p>
+      </section>
+
+      <!-- Divisor ornamental -->
+      <div class="divider reveal" aria-hidden="true">
+        <svg viewBox="0 0 240 28">
+          <line x1="8" y1="14" x2="94" y2="14" stroke="#C9A24B" stroke-width="1"/>
+          <line x1="146" y1="14" x2="232" y2="14" stroke="#C9A24B" stroke-width="1"/>
+          <path d="M120 5 L128 14 L120 23 L112 14 Z" fill="none" stroke="#C9A24B" stroke-width="1.2"/>
+          <circle cx="120" cy="14" r="2.2" fill="#5A1021"/>
+          <path d="M108 14 C103 8 98 10 96 14 C98 18 103 20 108 14" fill="none" stroke="#C9A24B" stroke-width="1"/>
+          <path d="M132 14 C137 8 142 10 144 14 C142 18 137 20 132 14" fill="none" stroke="#C9A24B" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <!-- 4. FECHA, HORA Y DIRECCIÓN (SIN MAPA) -->
+      <section class="card-section reveal" aria-label="Fecha y ubicación del evento">
+        <h2 class="section-title" id="titulo-ubicacion">Recepción</h2>
+
+        <div class="location-card">
+          <p class="event-datetime">
+            <span id="ubicacion-fecha">[Fecha del evento]</span>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <span id="ubicacion-hora">[Hora del evento]</span>
+          </p>
+
+          <p class="venue-name" id="nombre-lugar">[Nombre del lugar o salón]</p>
+          <p class="venue-address" id="direccion-lugar">[Dirección completa del evento]</p>
+
+          <button type="button" class="btn-primary" id="copy-address-btn">
+            <svg class="btn-icon" id="copy-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="12" height="12" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span id="copy-btn-text">Copiar dirección</span>
+          </button>
+
+          <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- 5. CIERRE -->
+      <footer class="card-section closing reveal">
+        <p class="closing-message" id="mensaje-cierre"></p>
+        <div class="closing-crest" aria-hidden="true">
+          <svg viewBox="0 0 80 24">
+            <line x1="6" y1="12" x2="29" y2="12" stroke="#C9A24B" stroke-width="1"/>
+            <line x1="51" y1="12" x2="74" y2="12" stroke="#C9A24B" stroke-width="1"/>
+            <path d="M40 3 L43 9 L49 12 L43 15 L40 21 L37 15 L31 12 L37 9 Z" fill="#C9A24B"/>
+          </svg>
+        </div>
+      </footer>
+
+    </article>
+  </main>
+
+  <!-- Botón flotante de música -->
+  <button type="button" class="music-fab" id="music-btn" aria-label="Reproducir o pausar música" aria-pressed="false" hidden>
+    <!-- Ícono música pausada / play -->
+    <svg class="music-icon icon-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="18" cy="16" r="3"/>
+    </svg>
+    <!-- Barras animadas cuando está sonando -->
+    <span class="eq-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+  </button>
+
+  <!-- Aviso flotante breve -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Orden importante: primero config.js y después script.js -->
+  <script src="config.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
