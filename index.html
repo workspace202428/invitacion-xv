@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#5A1021">
+  <meta name="theme-color" content="#4E0C1C">
 
-  <title>Mis XV Años — Invitación</title>
+  <title>Mis XV Años — Danae</title>
 
-  <!-- Etiquetas de vista previa para compartir en WhatsApp (se completarán en Etapa 5) -->
-  <meta property="og:title" content="Mis XV Años — Invitación">
-  <meta property="og:description" content="Toca el sobre para abrir tu invitación especial.">
+  <!-- Etiquetas de vista previa para WhatsApp -->
+  <meta property="og:title" content="Mis XV Años — Danae">
+  <meta property="og:description" content="Febrero 6, 2027 · Misa 7:00 p. m. · Recepción 8:00 p. m.">
   <meta property="og:type" content="website">
-  <!-- <meta property="og:image" content="https://TU-USUARIO.github.io/invitacion-xv/assets/img/portada.jpg"> -->
+  <meta property="og:url" content="https://workspace202428.github.io/invitacion-xv/">
+  <!-- Activa esta línea cuando subas assets/img/portada.jpg -->
+  <!-- <meta property="og:image" content="https://workspace202428.github.io/invitacion-xv/assets/img/portada.jpg"> -->
 
-  <!-- Tipografías gratuitas de Google Fonts -->
+  <!-- Tipografías de Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -26,13 +28,13 @@
   <audio id="bg-music" preload="auto" loop></audio>
 
   <!-- =====================================================================
-       PANTALLA INICIAL: SOBRE INTERACTIVO
+       PANTALLA INICIAL: SOBRE INTERACTIVO MODERNO CON MONOGRAMA "D"
        ===================================================================== -->
   <div class="envelope-overlay" id="envelope-overlay" role="dialog" aria-modal="true" aria-label="Sobre de invitación">
     <div class="sparkles-layer" id="sparkles-layer" aria-hidden="true"></div>
 
     <div class="envelope-stage">
-     <div class="envelope" id="envelope" tabindex="0" role="button" aria-label="Toca el sobre para abrir la invitación">
+      <div class="envelope" id="envelope" tabindex="0" role="button" aria-label="Toca la inicial D del sobre para abrir la invitación">
 
         <!-- Pared trasera del sobre -->
         <div class="env-back" aria-hidden="true"></div>
@@ -41,9 +43,9 @@
         <div class="env-card-peek" aria-hidden="true">
           <div class="peek-inner">
             <span class="peek-label" id="peek-label">Mis XV Años</span>
-            <p class="peek-name" id="peek-name">[Nombre de la quinceañera]</p>
+            <p class="peek-name" id="peek-name">Danae</p>
             <span class="peek-line"></span>
-            <span class="peek-sub" id="peek-sub">[Fecha del evento]</span>
+            <span class="peek-sub" id="peek-sub">Febrero 6, 2027</span>
           </div>
         </div>
 
@@ -79,13 +81,13 @@
               <path d="M 0,36 L 156,214 L 0,400 Z" fill="url(#wingLeftGrad)"/>
               <path d="M 300,36 L 144,214 L 300,400 Z" fill="url(#wingRightGrad)"/>
 
-              <!-- Sombra suave de pliegue bajo el bolsillo inferior -->
+              <!-- Sombra suave de pliegue bajo la solapa inferior -->
               <path d="M 0,364 C 52,300 102,240 138,206 Q 150,195 162,206 C 198,240 248,300 300,364" fill="none" stroke="#1C0309" stroke-width="10" opacity="0.22"/>
 
               <!-- Solapa inferior curva moderna -->
               <path d="M 0,400 L 0,364 C 52,300 102,240 138,206 Q 150,195 162,206 C 198,240 248,300 300,364 L 300,400 Z" fill="url(#bottomPocketGrad)"/>
 
-              <!-- Ribete fino champagne en el borde curvo del bolsillo -->
+              <!-- Ribete fino champagne en el borde curvo -->
               <path d="M 0,364 C 52,300 102,240 138,206 Q 150,195 162,206 C 198,240 248,300 300,364" fill="none" stroke="url(#pocketGoldFoil)" stroke-width="0.95" opacity="0.55"/>
 
               <!-- Sombra aterciopelada proyectada por la solapa superior -->
@@ -93,7 +95,7 @@
               <path d="M 0,38 C 15,112 95,190 138,208 Q 150,213 162,208 C 205,190 285,112 300,38" fill="none" stroke="#180207" stroke-width="8" opacity="0.18"/>
               <path d="M 0,38 C 15,112 95,190 138,208 Q 150,213 162,208 C 205,190 285,112 300,38" fill="none" stroke="#180207" stroke-width="3" opacity="0.24"/>
 
-              <!-- Contorno metálico ultra fino del sobre -->
+              <!-- Contorno metálico ultra fino -->
               <rect x="0.75" y="0.75" width="298.5" height="398.5" rx="13.5" fill="none" stroke="url(#pocketGoldFoil)" stroke-width="1" opacity="0.4"/>
             </g>
           </svg>
@@ -135,8 +137,6 @@
 
               <g clip-path="url(#flapFrontClip)">
                 <use href="#flapShapePath" fill="url(#flapVelvet)"/>
-
-                <!-- Destello sutil aterciopelado -->
                 <rect class="flap-sheen" x="0" y="0" width="300" height="220" fill="url(#flapSheenGrad)"/>
 
                 <!-- Doble ribete ultra fino champagne -->
@@ -148,26 +148,26 @@
                 <line x1="164" y1="48" x2="192" y2="48" stroke="url(#lineFadeR)" stroke-width="0.75"/>
                 <path d="M 150,40 L 151.9,46.1 L 158,48 L 151.9,49.9 L 150,56 L 148.1,49.9 L 142,48 L 148.1,46.1 Z" fill="#F0D796" opacity="0.85"/>
 
-                <!-- Filigrana fina estilo bordado charro coronando el sello (izquierda) -->
+                <!-- Filigrana fina estilo bordado charro abrazando el monograma (izquierda) -->
                 <g fill="none" stroke="url(#flapGoldFoil)" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
-                  <path d="M 140,162 C 118,158 98,144 84,124"/>
-                  <path d="M 134,154 C 122,146 118,136 124,130 C 129,126 134,131 131,136"/>
-                  <path d="M 118,152 C 107,156 97,152 93,145 C 102,143 111,145 118,152" fill="#E6CA85" fill-opacity="0.1"/>
-                  <path d="M 102,141 C 94,133 91,124 92,116 C 99,121 104,131 102,141" fill="#E6CA85" fill-opacity="0.1"/>
-                  <circle cx="80" cy="119" r="1.35" fill="#F2DCA4" stroke="none"/>
-                  <circle cx="86" cy="111" r="0.9" fill="#E6CA85" stroke="none"/>
-                  <circle cx="128" cy="124" r="1" fill="#F2DCA4" stroke="none"/>
+                  <path d="M 134,158 C 114,152 96,138 82,118"/>
+                  <path d="M 128,150 C 117,142 114,132 120,126 C 125,122 130,127 127,132"/>
+                  <path d="M 114,148 C 103,152 93,148 89,141 C 98,139 107,141 114,148" fill="#E6CA85" fill-opacity="0.1"/>
+                  <path d="M 99,137 C 91,129 88,120 89,112 C 96,117 101,127 99,137" fill="#E6CA85" fill-opacity="0.1"/>
+                  <circle cx="78" cy="113" r="1.35" fill="#F2DCA4" stroke="none"/>
+                  <circle cx="84" cy="105" r="0.9" fill="#E6CA85" stroke="none"/>
+                  <circle cx="123" cy="120" r="1" fill="#F2DCA4" stroke="none"/>
                 </g>
 
                 <!-- Filigrana fina (derecha, espejo exacto) -->
                 <g transform="translate(300,0) scale(-1,1)" fill="none" stroke="url(#flapGoldFoil)" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
-                  <path d="M 140,162 C 118,158 98,144 84,124"/>
-                  <path d="M 134,154 C 122,146 118,136 124,130 C 129,126 134,131 131,136"/>
-                  <path d="M 118,152 C 107,156 97,152 93,145 C 102,143 111,145 118,152" fill="#E6CA85" fill-opacity="0.1"/>
-                  <path d="M 102,141 C 94,133 91,124 92,116 C 99,121 104,131 102,141" fill="#E6CA85" fill-opacity="0.1"/>
-                  <circle cx="80" cy="119" r="1.35" fill="#F2DCA4" stroke="none"/>
-                  <circle cx="86" cy="111" r="0.9" fill="#E6CA85" stroke="none"/>
-                  <circle cx="128" cy="124" r="1" fill="#F2DCA4" stroke="none"/>
+                  <path d="M 134,158 C 114,152 96,138 82,118"/>
+                  <path d="M 128,150 C 117,142 114,132 120,126 C 125,122 130,127 127,132"/>
+                  <path d="M 114,148 C 103,152 93,148 89,141 C 98,139 107,141 114,148" fill="#E6CA85" fill-opacity="0.1"/>
+                  <path d="M 99,137 C 91,129 88,120 89,112 C 96,117 101,127 99,137" fill="#E6CA85" fill-opacity="0.1"/>
+                  <circle cx="78" cy="113" r="1.35" fill="#F2DCA4" stroke="none"/>
+                  <circle cx="84" cy="105" r="0.9" fill="#E6CA85" stroke="none"/>
+                  <circle cx="123" cy="120" r="1" fill="#F2DCA4" stroke="none"/>
                 </g>
               </g>
             </svg>
@@ -199,44 +199,36 @@
           </div>
         </div>
 
-        <!-- Sello orgánico tipo lacre en oro champagne -->
+        <!-- Medallón delicado en vino aterciopelado con monograma caligráfico "D" -->
         <button type="button" class="env-seal" id="open-envelope-btn" aria-label="Abrir invitación">
-          <svg class="seal-wax-svg" viewBox="0 0 100 100" aria-hidden="true">
+          <svg class="seal-frame-svg" viewBox="0 0 112 112" aria-hidden="true">
             <defs>
-              <radialGradient id="waxOuter" cx="35%" cy="28%" r="72%">
-                <stop offset="0%" stop-color="#FFF5D6"/>
-                <stop offset="38%" stop-color="#E7CA81"/>
-                <stop offset="76%" stop-color="#C39A44"/>
-                <stop offset="100%" stop-color="#9A7427"/>
+              <radialGradient id="medallionWine" cx="35%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#76192F"/>
+                <stop offset="52%" stop-color="#510D1D"/>
+                <stop offset="100%" stop-color="#310610"/>
               </radialGradient>
-              <radialGradient id="waxInner" cx="62%" cy="68%" r="65%">
-                <stop offset="0%" stop-color="#F1D896"/>
-                <stop offset="60%" stop-color="#D4AE57"/>
-                <stop offset="100%" stop-color="#AE8631"/>
-              </radialGradient>
+              <linearGradient id="medallionGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFF2CC"/>
+                <stop offset="45%" stop-color="#E6CA85"/>
+                <stop offset="100%" stop-color="#BE9640"/>
+              </linearGradient>
             </defs>
-            <!-- Silueta orgánica de sello de lacre -->
-            <path d="M 50,3 C 58,2 66,7 74,10 C 82,13 88,20 92,29 C 96,38 98,47 96,57 C 94,67 90,77 82,84 C 74,91 64,95 53,96 C 42,97 31,94 22,87 C 13,80 7,70 5,59 C 3,48 5,36 10,26 C 15,16 24,10 34,6 C 40,4 45,3 50,3 Z" fill="url(#waxOuter)"/>
-            <!-- Borde superior iluminado y fondo hundido -->
-            <circle cx="50" cy="50" r="35.5" fill="none" stroke="#FFF8DE" stroke-width="0.9" opacity="0.6"/>
-            <circle cx="50" cy="50" r="34.5" fill="url(#waxInner)"/>
-            <circle cx="50" cy="50" r="31" fill="none" stroke="#7E5918" stroke-width="0.7" opacity="0.34"/>
+            <!-- Disco principal vino aterciopelado -->
+            <circle cx="56" cy="56" r="46" fill="url(#medallionWine)"/>
+            <!-- Doble aro fino champagne -->
+            <circle cx="56" cy="56" r="46" fill="none" stroke="url(#medallionGold)" stroke-width="1.35"/>
+            <circle cx="56" cy="56" r="40.5" fill="none" stroke="#F0D898" stroke-width="0.6" stroke-dasharray="1.4 3.4" opacity="0.68"/>
+            <!-- Destellos sutiles norte y sur -->
+            <path d="M56 4.5 L57.4 8.6 L61.5 10 L57.4 11.4 L56 15.5 L54.6 11.4 L50.5 10 L54.6 8.6 Z" fill="#FFF0C4"/>
+            <circle cx="56" cy="102" r="1.5" fill="#E6CA85"/>
+            <!-- Pequeños acentos laterales finos -->
+            <circle cx="10" cy="56" r="1.15" fill="#E6CA85" opacity="0.85"/>
+            <circle cx="102" cy="56" r="1.15" fill="#E6CA85" opacity="0.85"/>
           </svg>
 
-          <!-- Emblema delicado de estrella celestial (visible si no hay iniciales en config.js) -->
-          <svg class="seal-ornament" id="seal-ornament" viewBox="0 0 100 100" aria-hidden="true">
-            <g fill="none" stroke="#5A1021" stroke-linecap="round" stroke-linejoin="round" opacity="0.82">
-              <path d="M 50,27 L 53.6,45.2 L 73,50 L 53.6,54.8 L 50,73 L 46.4,54.8 L 27,50 L 46.4,45.2 Z" fill="#5A1021" fill-opacity="0.78" stroke="none"/>
-              <line x1="38" y1="38" x2="43.5" y2="43.5" stroke-width="1"/>
-              <line x1="62" y1="38" x2="56.5" y2="43.5" stroke-width="1"/>
-              <line x1="38" y1="62" x2="43.5" y2="56.5" stroke-width="1"/>
-              <line x1="62" y1="62" x2="56.5" y2="56.5" stroke-width="1"/>
-              <circle cx="50" cy="50" r="2.8" fill="#F5DFAA" stroke="none"/>
-            </g>
-          </svg>
-
-          <!-- Monograma opcional (visible si llenas inicialesSello en config.js) -->
-          <span class="seal-initials" id="seal-initials" hidden></span>
+          <!-- Inicial caligráfica "D" (se sincroniza con inicialesSello en config.js) -->
+          <span class="seal-initials" id="seal-initials">D</span>
         </button>
 
       </div>
@@ -251,97 +243,104 @@
   <main class="page-wrapper" id="invitation-main" aria-hidden="true">
     <article class="invitation-card">
 
-      <!-- Marco dorado interior -->
+      <!-- Marco doble dorado -->
       <div class="card-border-outer" aria-hidden="true"></div>
       <div class="card-border-inner" aria-hidden="true"></div>
 
-      <!-- 4 esquineros ornamentales estilo bordado charro (SVG simétrico) -->
+      <!-- 4 esquineros ornamentales estilo bordado charro -->
       <svg class="corner corner-tl" viewBox="0 0 84 84" aria-hidden="true">
-        <g fill="none" stroke="#C9A24B" stroke-width="1.3" stroke-linecap="round">
+        <g fill="none" stroke="#C9A24B" stroke-width="1.2" stroke-linecap="round">
           <path d="M 6,78 L 6,6 L 78,6"/>
           <path d="M 12,56 C 12,28 28,12 56,12"/>
           <path d="M 16,40 C 16,24 24,16 40,16"/>
           <path d="M 22,22 C 30,22 34,30 28,36 C 24,40 16,38 18,30"/>
           <path d="M 22,22 C 22,30 30,34 36,28 C 40,24 38,16 30,18"/>
-          <circle cx="14" cy="14" r="2.2" fill="#C9A24B"/>
-          <circle cx="62" cy="12" r="1.5" fill="#C9A24B"/>
-          <circle cx="12" cy="62" r="1.5" fill="#C9A24B"/>
-          <path d="M 46,6 C 50,11 54,11 58,6" opacity="0.8"/>
-          <path d="M 6,46 C 11,50 11,54 6,58" opacity="0.8"/>
+          <circle cx="14" cy="14" r="2.1" fill="#C9A24B"/>
+          <circle cx="62" cy="12" r="1.4" fill="#C9A24B"/>
+          <circle cx="12" cy="62" r="1.4" fill="#C9A24B"/>
+          <path d="M 46,6 C 50,11 54,11 58,6" opacity="0.75"/>
+          <path d="M 6,46 C 11,50 11,54 6,58" opacity="0.75"/>
         </g>
       </svg>
       <svg class="corner corner-tr" viewBox="0 0 84 84" aria-hidden="true">
-        <g fill="none" stroke="#C9A24B" stroke-width="1.3" stroke-linecap="round">
+        <g fill="none" stroke="#C9A24B" stroke-width="1.2" stroke-linecap="round">
           <path d="M 6,78 L 6,6 L 78,6"/>
           <path d="M 12,56 C 12,28 28,12 56,12"/>
           <path d="M 16,40 C 16,24 24,16 40,16"/>
           <path d="M 22,22 C 30,22 34,30 28,36 C 24,40 16,38 18,30"/>
           <path d="M 22,22 C 22,30 30,34 36,28 C 40,24 38,16 30,18"/>
-          <circle cx="14" cy="14" r="2.2" fill="#C9A24B"/>
-          <circle cx="62" cy="12" r="1.5" fill="#C9A24B"/>
-          <circle cx="12" cy="62" r="1.5" fill="#C9A24B"/>
-          <path d="M 46,6 C 50,11 54,11 58,6" opacity="0.8"/>
-          <path d="M 6,46 C 11,50 11,54 6,58" opacity="0.8"/>
+          <circle cx="14" cy="14" r="2.1" fill="#C9A24B"/>
+          <circle cx="62" cy="12" r="1.4" fill="#C9A24B"/>
+          <circle cx="12" cy="62" r="1.4" fill="#C9A24B"/>
+          <path d="M 46,6 C 50,11 54,11 58,6" opacity="0.75"/>
+          <path d="M 6,46 C 11,50 11,54 6,58" opacity="0.75"/>
         </g>
       </svg>
       <svg class="corner corner-bl" viewBox="0 0 84 84" aria-hidden="true">
-        <g fill="none" stroke="#C9A24B" stroke-width="1.3" stroke-linecap="round">
+        <g fill="none" stroke="#C9A24B" stroke-width="1.2" stroke-linecap="round">
           <path d="M 6,78 L 6,6 L 78,6"/>
           <path d="M 12,56 C 12,28 28,12 56,12"/>
           <path d="M 16,40 C 16,24 24,16 40,16"/>
           <path d="M 22,22 C 30,22 34,30 28,36 C 24,40 16,38 18,30"/>
           <path d="M 22,22 C 22,30 30,34 36,28 C 40,24 38,16 30,18"/>
-          <circle cx="14" cy="14" r="2.2" fill="#C9A24B"/>
-          <circle cx="62" cy="12" r="1.5" fill="#C9A24B"/>
-          <circle cx="12" cy="62" r="1.5" fill="#C9A24B"/>
-          <path d="M 46,6 C 50,11 54,11 58,6" opacity="0.8"/>
-          <path d="M 6,46 C 11,50 11,54 6,58" opacity="0.8"/>
+          <circle cx="14" cy="14" r="2.1" fill="#C9A24B"/>
+          <circle cx="62" cy="12" r="1.4" fill="#C9A24B"/>
+          <circle cx="12" cy="62" r="1.4" fill="#C9A24B"/>
+          <path d="M 46,6 C 50,11 54,11 58,6" opacity="0.75"/>
+          <path d="M 6,46 C 11,50 11,54 6,58" opacity="0.75"/>
         </g>
       </svg>
       <svg class="corner corner-br" viewBox="0 0 84 84" aria-hidden="true">
-        <g fill="none" stroke="#C9A24B" stroke-width="1.3" stroke-linecap="round">
+        <g fill="none" stroke="#C9A24B" stroke-width="1.2" stroke-linecap="round">
           <path d="M 6,78 L 6,6 L 78,6"/>
           <path d="M 12,56 C 12,28 28,12 56,12"/>
           <path d="M 16,40 C 16,24 24,16 40,16"/>
           <path d="M 22,22 C 30,22 34,30 28,36 C 24,40 16,38 18,30"/>
           <path d="M 22,22 C 22,30 30,34 36,28 C 40,24 38,16 30,18"/>
-          <circle cx="14" cy="14" r="2.2" fill="#C9A24B"/>
-          <circle cx="62" cy="12" r="1.5" fill="#C9A24B"/>
-          <circle cx="12" cy="62" r="1.5" fill="#C9A24B"/>
-          <path d="M 46,6 C 50,11 54,11 58,6" opacity="0.8"/>
-          <path d="M 6,46 C 11,50 11,54 6,58" opacity="0.8"/>
+          <circle cx="14" cy="14" r="2.1" fill="#C9A24B"/>
+          <circle cx="62" cy="12" r="1.4" fill="#C9A24B"/>
+          <circle cx="12" cy="62" r="1.4" fill="#C9A24B"/>
+          <path d="M 46,6 C 50,11 54,11 58,6" opacity="0.75"/>
+          <path d="M 6,46 C 11,50 11,54 6,58" opacity="0.75"/>
         </g>
       </svg>
 
-      <!-- 1. PORTADA -->
+      <!-- 1. PORTADA: TÍTULO, MENSAJE, NOMBRE Y FECHA DESTACADA -->
       <header class="card-section hero reveal">
         <p class="eyebrow" id="etiqueta-superior">Mis XV Años</p>
-        <h1 class="quinceanera-name" id="nombre-quinceanera">[Nombre de la quinceañera]</h1>
-        <p class="hero-date" id="hero-fecha">[Fecha del evento]</p>
+        <p class="hero-invite-line" id="mensaje-invitacion">Te invito a acompañarme en este día tan especial.</p>
+        <h1 class="quinceanera-name" id="nombre-quinceanera">Danae</h1>
+
+        <!-- Fecha en formato editorial: Febrero | 6 | 2027 -->
+        <div class="date-display" aria-label="Fecha del evento">
+          <span class="date-side" id="fecha-mes">Febrero</span>
+          <span class="date-rule" aria-hidden="true"></span>
+          <span class="date-day" id="fecha-dia">6</span>
+          <span class="date-rule" aria-hidden="true"></span>
+          <span class="date-side" id="fecha-anio">2027</span>
+        </div>
       </header>
 
       <!-- Divisor ornamental -->
       <div class="divider reveal" aria-hidden="true">
         <svg viewBox="0 0 240 28">
-          <line x1="8" y1="14" x2="94" y2="14" stroke="#C9A24B" stroke-width="1"/>
-          <line x1="146" y1="14" x2="232" y2="14" stroke="#C9A24B" stroke-width="1"/>
-          <path d="M120 5 L128 14 L120 23 L112 14 Z" fill="none" stroke="#C9A24B" stroke-width="1.2"/>
+          <line x1="8" y1="14" x2="94" y2="14" stroke="#C9A24B" stroke-width="0.95"/>
+          <line x1="146" y1="14" x2="232" y2="14" stroke="#C9A24B" stroke-width="0.95"/>
+          <path d="M120 5 L128 14 L120 23 L112 14 Z" fill="none" stroke="#C9A24B" stroke-width="1.15"/>
           <circle cx="120" cy="14" r="2.2" fill="#5A1021"/>
-          <path d="M108 14 C103 8 98 10 96 14 C98 18 103 20 108 14" fill="none" stroke="#C9A24B" stroke-width="1"/>
-          <path d="M132 14 C137 8 142 10 144 14 C142 18 137 20 132 14" fill="none" stroke="#C9A24B" stroke-width="1"/>
+          <path d="M108 14 C103 8 98 10 96 14 C98 18 103 20 108 14" fill="none" stroke="#C9A24B" stroke-width="0.95"/>
+          <path d="M132 14 C137 8 142 10 144 14 C142 18 137 20 132 14" fill="none" stroke="#C9A24B" stroke-width="0.95"/>
         </svg>
       </div>
 
-      <!-- 2. MENSAJE DE INVITACIÓN Y FAMILIA -->
-      <section class="card-section reveal">
-        <p class="invitation-message" id="mensaje-invitacion"></p>
-
+      <!-- 2. MADRE Y PADRINOS -->
+      <section class="card-section family-section reveal" aria-label="Familia y padrinos">
         <div class="family-block" id="bloque-padres">
           <p class="section-subtitle" id="titulo-padres"></p>
           <div class="names-list" id="lista-padres"></div>
         </div>
 
-        <div class="family-block" id="bloque-padrinos" hidden>
+        <div class="family-block family-block-spaced" id="bloque-padrinos" hidden>
           <p class="section-subtitle" id="titulo-padrinos"></p>
           <div class="names-list" id="lista-padrinos"></div>
         </div>
@@ -350,16 +349,16 @@
       <!-- Divisor ornamental -->
       <div class="divider reveal" aria-hidden="true">
         <svg viewBox="0 0 240 28">
-          <line x1="8" y1="14" x2="94" y2="14" stroke="#C9A24B" stroke-width="1"/>
-          <line x1="146" y1="14" x2="232" y2="14" stroke="#C9A24B" stroke-width="1"/>
-          <path d="M120 5 L128 14 L120 23 L112 14 Z" fill="none" stroke="#C9A24B" stroke-width="1.2"/>
+          <line x1="8" y1="14" x2="94" y2="14" stroke="#C9A24B" stroke-width="0.95"/>
+          <line x1="146" y1="14" x2="232" y2="14" stroke="#C9A24B" stroke-width="0.95"/>
+          <path d="M120 5 L128 14 L120 23 L112 14 Z" fill="none" stroke="#C9A24B" stroke-width="1.15"/>
           <circle cx="120" cy="14" r="2.2" fill="#5A1021"/>
-          <path d="M108 14 C103 8 98 10 96 14 C98 18 103 20 108 14" fill="none" stroke="#C9A24B" stroke-width="1"/>
-          <path d="M132 14 C137 8 142 10 144 14 C142 18 137 20 132 14" fill="none" stroke="#C9A24B" stroke-width="1"/>
+          <path d="M108 14 C103 8 98 10 96 14 C98 18 103 20 108 14" fill="none" stroke="#C9A24B" stroke-width="0.95"/>
+          <path d="M132 14 C137 8 142 10 144 14 C142 18 137 20 132 14" fill="none" stroke="#C9A24B" stroke-width="0.95"/>
         </svg>
       </div>
 
-      <!-- 3. CONTADOR REGRESIVO -->
+      <!-- 3. CONTADOR REGRESIVO (MISA · 7:00 P. M.) -->
       <section class="card-section reveal" aria-label="Cuenta regresiva">
         <h2 class="section-title">Cuenta Regresiva</h2>
         <div class="countdown-grid" id="countdown-grid">
@@ -386,49 +385,29 @@
       <!-- Divisor ornamental -->
       <div class="divider reveal" aria-hidden="true">
         <svg viewBox="0 0 240 28">
-          <line x1="8" y1="14" x2="94" y2="14" stroke="#C9A24B" stroke-width="1"/>
-          <line x1="146" y1="14" x2="232" y2="14" stroke="#C9A24B" stroke-width="1"/>
-          <path d="M120 5 L128 14 L120 23 L112 14 Z" fill="none" stroke="#C9A24B" stroke-width="1.2"/>
+          <line x1="8" y1="14" x2="94" y2="14" stroke="#C9A24B" stroke-width="0.95"/>
+          <line x1="146" y1="14" x2="232" y2="14" stroke="#C9A24B" stroke-width="0.95"/>
+          <path d="M120 5 L128 14 L120 23 L112 14 Z" fill="none" stroke="#C9A24B" stroke-width="1.15"/>
           <circle cx="120" cy="14" r="2.2" fill="#5A1021"/>
-          <path d="M108 14 C103 8 98 10 96 14 C98 18 103 20 108 14" fill="none" stroke="#C9A24B" stroke-width="1"/>
-          <path d="M132 14 C137 8 142 10 144 14 C142 18 137 20 132 14" fill="none" stroke="#C9A24B" stroke-width="1"/>
+          <path d="M108 14 C103 8 98 10 96 14 C98 18 103 20 108 14" fill="none" stroke="#C9A24B" stroke-width="0.95"/>
+          <path d="M132 14 C137 8 142 10 144 14 C142 18 137 20 132 14" fill="none" stroke="#C9A24B" stroke-width="0.95"/>
         </svg>
       </div>
 
-      <!-- 4. FECHA, HORA Y DIRECCIÓN (SIN MAPA) -->
-      <section class="card-section reveal" aria-label="Fecha y ubicación del evento">
-        <h2 class="section-title" id="titulo-ubicacion">Recepción</h2>
-
-        <div class="location-card">
-          <p class="event-datetime">
-            <span id="ubicacion-fecha">[Fecha del evento]</span>
-            <span class="dot-sep" aria-hidden="true">·</span>
-            <span id="ubicacion-hora">[Hora del evento]</span>
-          </p>
-
-          <p class="venue-name" id="nombre-lugar">[Nombre del lugar o salón]</p>
-          <p class="venue-address" id="direccion-lugar">[Dirección completa del evento]</p>
-
-          <button type="button" class="btn-primary" id="copy-address-btn">
-            <svg class="btn-icon" id="copy-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="9" y="9" width="12" height="12" rx="2"/>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-            </svg>
-            <span id="copy-btn-text">Copiar dirección</span>
-          </button>
-
-          <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
-        </div>
+      <!-- 4. LUGARES: MISA Y RECEPCIÓN (SIN MAPA, CADA UNO CON BOTÓN COPIAR) -->
+      <section class="card-section reveal" aria-label="Misa y Recepción">
+        <h2 class="section-title">Dónde Celebraremos</h2>
+        <div class="events-stack" id="eventos-container"></div>
       </section>
 
       <!-- 5. CIERRE -->
-      <footer class="card-section closing reveal">
-        <p class="closing-message" id="mensaje-cierre"></p>
+      <footer class="card-section closing reveal" id="closing-section">
+        <p class="closing-message" id="mensaje-cierre" hidden></p>
         <div class="closing-crest" aria-hidden="true">
-          <svg viewBox="0 0 80 24">
-            <line x1="6" y1="12" x2="29" y2="12" stroke="#C9A24B" stroke-width="1"/>
-            <line x1="51" y1="12" x2="74" y2="12" stroke="#C9A24B" stroke-width="1"/>
-            <path d="M40 3 L43 9 L49 12 L43 15 L40 21 L37 15 L31 12 L37 9 Z" fill="#C9A24B"/>
+          <svg viewBox="0 0 120 24">
+            <line x1="8" y1="12" x2="46" y2="12" stroke="#C9A24B" stroke-width="0.9"/>
+            <line x1="74" y1="12" x2="112" y2="12" stroke="#C9A24B" stroke-width="0.9"/>
+            <path d="M60 3 L62.4 9.6 L69 12 L62.4 14.4 L60 21 L57.6 14.4 L51 12 L57.6 9.6 Z" fill="#C9A24B"/>
           </svg>
         </div>
       </footer>
@@ -436,15 +415,13 @@
     </article>
   </main>
 
-  <!-- Botón flotante de música -->
+  <!-- Botón flotante de música (discreto, translúcido y elegante) -->
   <button type="button" class="music-fab" id="music-btn" aria-label="Reproducir o pausar música" aria-pressed="false" hidden>
-    <!-- Ícono música pausada / play -->
-    <svg class="music-icon icon-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M9 18V5l12-2v13"/>
-      <circle cx="6" cy="18" r="3"/>
-      <circle cx="18" cy="16" r="3"/>
+    <svg class="music-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 17V6l9-2v11"/>
+      <circle cx="7.5" cy="17" r="2.2"/>
+      <circle cx="16.5" cy="15" r="2.2"/>
     </svg>
-    <!-- Barras animadas cuando está sonando -->
     <span class="eq-bars" aria-hidden="true">
       <span></span><span></span><span></span>
     </span>
