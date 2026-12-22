@@ -74,11 +74,14 @@ window.INVITACION_CONFIG = {
     }
   ],
 
-  // Música de fondo (pendiente por ahora).
-  // Cuando tengas el archivo .mp3 en assets/audio/, escribe la ruta aquí:
-  // Ejemplo: "assets/audio/cancion.mp3"
+  // Música de fondo
+  // Coloca tu canción en: invitacion-xv/assets/audio/musica.mp3
+  // (Sin diagonal "/" al inicio para que funcione bien en GitHub Pages)
   musica: {
-    archivo: ""
+    archivo: "assets/audio/musica.mp3",
+    volumen: 0.7,        // Nivel cómodo entre 0.1 (suave) y 1.0 (máximo)
+    fadeInMs: 1800,      // Entrada suave en milisegundos al abrir el sobre
+    iniciarAlAbrir: true // Inicia automáticamente con el toque en el sobre
   },
 
   // Mensaje final opcional (si queda vacío "", solo se muestra el ornamento de cierre)

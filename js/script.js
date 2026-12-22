@@ -61,7 +61,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       toast.classList.remove("is-visible");
-    }, 2800);
+    }, 3200);
   }
 
   /* -----------------------------------------------------------------------
@@ -292,58 +292,295 @@
   }
 
   /* -----------------------------------------------------------------------
-     3. MÚSICA (PENDIENTE POR CONFIGURAR EN config.js)
+     3. MÚSICA DE FONDO (AUTOPLAY AL ABRIR, FADE-IN Y CONTROL MANUAL)
      ----------------------------------------------------------------------- */
   const audio = document.getElementById("bg-music");
   const musicBtn = document.getElementById("music-btn");
-  const audioSrc = (cfg.musica && cfg.musica.archivo) ? cfg.musica.archivo.trim() : "";
+  const overlay = document.getElementById("envelope-overlay");
 
-  if (audio && audioSrc) {
-    audio.src = audioSrc;
+  const musicaCfg = cfg.musica || {};
+  const audioSrc = String(musicaCfg.archivo || "").trim();
+  const iniciarAlAbrir = musicaCfg.iniciarAlAbrir !== false;
+  const rawVol = Number(musicaCfg.volumen);
+  const targetVolume = Number.isFinite(rawVol) ? Math.min(1, Math.max(0.05, rawVol)) : 0.7;
+  const rawFade = Number(musicaCfg.fadeInMs);
+  const fadeInMs = Number.isFinite(rawFade) ? Math.min(5000, Math.max(0, rawFade)) : 1800;
+
+  let userPaused = false;          // true solo cuando el invitado la pausa manualmente
+  let autoplayBlocked = false;     // true si el navegador bloqueó el inicio automático
+  let audioLoadFailed = false;     // true si no existe o no se pudo leer el archivo .mp3
+  let playInFlight = false;        // evita llamadas encimadas a audio.play()
+  let hasStartedOnce = false;      // distingue primer inicio vs. reanudar desde pausa
+  let pendingBlockedToast = false; // muestra el aviso cuando termine de abrir el sobre
+  let pendingFade = null;          // { from, to, duration } consumido una sola vez
+  let fadeTimer = null;
+
+  function restoreVolume() {
+    if (!audio) return;
+    try {
+      audio.volume = targetVolume;
+    } catch (_) {
+      // Algunos navegadores móviles (como Safari en iOS) controlan el volumen desde el dispositivo
+    }
+  }
+
+  function cancelFade() {
+    if (fadeTimer !== null) {
+      clearInterval(fadeTimer);
+      fadeTimer = null;
+    }
+  }
+
+  function startVolumeFade(fromVol, toVol, durationMs) {
+    if (!audio) return;
+    cancelFade();
+    if (!durationMs || durationMs <= 0) {
+      restoreVolume();
+      return;
+    }
+
+    const startTime = Date.now();
+    try {
+      audio.volume = fromVol;
+    } catch (_) {
+      return;
+    }
+
+    fadeTimer = setInterval(() => {
+      if (!audio || audio.paused || userPaused) {
+        cancelFade();
+        return;
+      }
+      const progress = Math.min(1, (Date.now() - startTime) / durationMs);
+      const currentVol = fromVol + (toVol - fromVol) * progress;
+      try {
+        audio.volume = Math.min(1, Math.max(0, currentVol));
+      } catch (_) {
+        cancelFade();
+        return;
+      }
+      if (progress >= 1) {
+        cancelFade();
+      }
+    }, 50);
+  }
+
+  function consumePendingFade() {
+    if (!pendingFade) return;
+    const fadeCfg = pendingFade;
+    pendingFade = null;
+    startVolumeFade(fadeCfg.from, fadeCfg.to, fadeCfg.duration);
   }
 
   function syncMusicButton() {
     if (!musicBtn || !audio) return;
     const playing = !audio.paused && !audio.ended;
+    const waitingGesture = !playing && autoplayBlocked && !userPaused && !audioLoadFailed;
+
     musicBtn.classList.toggle("is-playing", playing);
+    musicBtn.classList.toggle("needs-gesture", waitingGesture);
+    musicBtn.classList.toggle("is-paused", !playing && !waitingGesture);
     musicBtn.setAttribute("aria-pressed", String(playing));
-    musicBtn.setAttribute("aria-label", playing ? "Pausar música" : "Reproducir música");
+
+    let label = "Reproducir música";
+    if (playing) {
+      label = "Pausar música";
+    } else if (!audioSrc || audioLoadFailed) {
+      label = "Música pendiente por configurar";
+    } else if (waitingGesture) {
+      label = "Reproducir música";
+    } else if (hasStartedOnce) {
+      label = "Reanudar música";
+    }
+
+    musicBtn.setAttribute("aria-label", label);
+    musicBtn.setAttribute("title", label);
+  }
+
+  function showMusicButton() {
+    if (!musicBtn) return;
+    musicBtn.hidden = false;
+    syncMusicButton();
+    if (typeof window.requestAnimationFrame === "function") {
+      window.requestAnimationFrame(() => {
+        musicBtn.classList.add("is-visible");
+      });
+    } else {
+      musicBtn.classList.add("is-visible");
+    }
+  }
+
+  function handlePlaybackRejection(err) {
+    playInFlight = false;
+    cancelFade();
+    pendingFade = null;
+    restoreVolume();
+
+    const errName = err && err.name ? err.name : "";
+    if (errName === "AbortError") {
+      syncMusicButton();
+      return;
+    }
+
+    if (errName === "NotAllowedError") {
+      autoplayBlocked = true;
+      if (overlay && !overlay.classList.contains("is-hidden")) {
+        pendingBlockedToast = true;
+      } else if (!userPaused) {
+        showToast("Toca el ícono de música para escuchar la canción.");
+      }
+    } else if (errName === "NotSupportedError") {
+      audioLoadFailed = true;
+    }
+
+    syncMusicButton();
+  }
+
+  function startAudioPlayback(fadeConfig) {
+    if (!audio || !audioSrc || audioLoadFailed || playInFlight) return;
+
+    userPaused = false;
+    playInFlight = true;
+
+    if (fadeConfig && fadeConfig.duration > 0) {
+      cancelFade();
+      pendingFade = fadeConfig;
+      try {
+        audio.volume = fadeConfig.from;
+      } catch (_) {
+        // Ignorado si el dispositivo gestiona el volumen externamente
+      }
+    } else {
+      pendingFade = null;
+      restoreVolume();
+    }
+
+    let playPromise;
+    try {
+      playPromise = audio.play();
+    } catch (err) {
+      handlePlaybackRejection(err);
+      return;
+    }
+
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise
+        .then(() => {
+          playInFlight = false;
+          if (userPaused) {
+            cancelFade();
+            pendingFade = null;
+            audio.pause();
+            restoreVolume();
+            syncMusicButton();
+            return;
+          }
+          hasStartedOnce = true;
+          autoplayBlocked = false;
+          pendingBlockedToast = false;
+          consumePendingFade();
+          syncMusicButton();
+        })
+        .catch(handlePlaybackRejection);
+    } else {
+      playInFlight = false;
+      hasStartedOnce = true;
+      autoplayBlocked = false;
+      pendingBlockedToast = false;
+      consumePendingFade();
+      syncMusicButton();
+    }
+  }
+
+  function pauseAudioManually() {
+    if (!audio) return;
+    userPaused = true;
+    autoplayBlocked = false;
+    pendingBlockedToast = false;
+    cancelFade();
+    pendingFade = null;
+    audio.pause();
+    restoreVolume();
+    syncMusicButton();
+  }
+
+  // Inicializa la ruta de audio UNA sola vez (preserva el segundo exacto al pausar/reanudar)
+  if (audio && audioSrc) {
+    audio.loop = true;
+    audio.preload = "auto";
+    restoreVolume();
+    audio.src = audioSrc;
+    try {
+      audio.load();
+    } catch (_) {
+      // Sin bloquear la carga visual si el navegador difiere la descarga
+    }
   }
 
   if (audio) {
-    audio.addEventListener("play", syncMusicButton);
-    audio.addEventListener("pause", syncMusicButton);
-    audio.addEventListener("error", () => {
-      syncMusicButton();
-      if (audioSrc) {
-        showToast("No se encontró el archivo de audio configurado.");
+    audio.addEventListener("playing", () => {
+      if (userPaused) {
+        cancelFade();
+        pendingFade = null;
+        audio.pause();
+        restoreVolume();
+        syncMusicButton();
+        return;
       }
+      hasStartedOnce = true;
+      autoplayBlocked = false;
+      pendingBlockedToast = false;
+      consumePendingFade();
+      syncMusicButton();
+    });
+
+    audio.addEventListener("pause", () => {
+      cancelFade();
+      syncMusicButton();
+    });
+
+    audio.addEventListener("error", () => {
+      if (!audioSrc) return;
+      audioLoadFailed = true;
+      playInFlight = false;
+      cancelFade();
+      pendingFade = null;
+      restoreVolume();
+      syncMusicButton();
     });
   }
 
   function tryStartMusicFromGesture() {
-    if (!audio || !audioSrc) return;
-    const playPromise = audio.play();
-    if (playPromise && typeof playPromise.then === "function") {
-      playPromise
-        .then(syncMusicButton)
-        .catch(syncMusicButton);
+    if (!audio || !audioSrc || !iniciarAlAbrir || audioLoadFailed || userPaused) return;
+    if (!audio.paused || playInFlight) return;
+    try {
+      startAudioPlayback({ from: 0, to: targetVolume, duration: fadeInMs });
+    } catch (_) {
+      // Nunca interrumpir la apertura del sobre si ocurre algo inesperado con el audio
     }
   }
 
   if (musicBtn) {
-    musicBtn.addEventListener("click", () => {
+    musicBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+
       if (!audioSrc) {
-        showToast("Agrega tu canción .mp3 en config.js para activar la música.");
+        showToast("Agrega tu canción en config.js para activar la música.");
         return;
       }
-      if (audio.paused) {
-        const p = audio.play();
-        if (p && typeof p.catch === "function") {
-          p.catch(() => showToast("Toca de nuevo para iniciar la música."));
-        }
+      if (audioLoadFailed) {
+        showToast(`Agrega el archivo ${audioSrc} para activar la música.`);
+        return;
+      }
+
+      const isPlayingNow = !audio.paused && !audio.ended;
+      if (isPlayingNow || (playInFlight && !userPaused)) {
+        pauseAudioManually();
       } else {
-        audio.pause();
+        const resumeFade = hasStartedOnce
+          ? { from: Math.min(0.08, targetVolume), to: targetVolume, duration: 450 }
+          : { from: 0, to: targetVolume, duration: Math.min(fadeInMs, 900) };
+        startAudioPlayback(resumeFade);
       }
     });
   }
@@ -353,7 +590,6 @@
      ----------------------------------------------------------------------- */
   const envelope = document.getElementById("envelope");
   const openBtn = document.getElementById("open-envelope-btn");
-  const overlay = document.getElementById("envelope-overlay");
   const mainPage = document.getElementById("invitation-main");
   const sparklesLayer = document.getElementById("sparkles-layer");
   let isOpened = false;
@@ -400,6 +636,7 @@
     if (isOpened) return;
     isOpened = true;
 
+    // Dispara la música en el mismo gesto del usuario (síncrono, antes del setTimeout)
     tryStartMusicFromGesture();
 
     overlay.classList.add("is-fading-hint");
@@ -414,7 +651,12 @@
       mainPage.classList.add("is-visible");
       overlay.classList.add("is-hidden");
 
-      if (musicBtn) musicBtn.hidden = false;
+      showMusicButton();
+      if (pendingBlockedToast && !userPaused && !audioLoadFailed) {
+        pendingBlockedToast = false;
+        showToast("Toca el ícono de música para escuchar la canción.");
+      }
+
       revealInvitationSections();
     }, 1550);
   }
@@ -503,5 +745,6 @@
 
   /* Inicio */
   hydrateContent();
+  syncMusicButton();
   initCountdown();
 })();

@@ -24,8 +24,8 @@
 </head>
 <body class="is-locked">
 
-  <!-- Reproductor de audio (la ruta se carga desde config.js) -->
-  <audio id="bg-music" preload="auto" loop></audio>
+  <!-- Reproductor de audio único (la ruta se carga desde config.js) -->
+  <audio id="bg-music" preload="auto" loop playsinline></audio>
 
   <!-- =====================================================================
        PANTALLA INICIAL: SOBRE INTERACTIVO MODERNO CON MONOGRAMA "D"
@@ -415,12 +415,14 @@
     </article>
   </main>
 
-  <!-- Botón flotante de música (discreto, translúcido y elegante) -->
-  <button type="button" class="music-fab" id="music-btn" aria-label="Reproducir o pausar música" aria-pressed="false" hidden>
+  <!-- Botón flotante de música (discreto, elegante y con estados claros) -->
+  <button type="button" class="music-fab is-paused" id="music-btn" aria-label="Reproducir o pausar música" aria-pressed="false" title="Reproducir música" hidden>
     <svg class="music-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M10 17V6l9-2v11"/>
       <circle cx="7.5" cy="17" r="2.2"/>
       <circle cx="16.5" cy="15" r="2.2"/>
+      <!-- Diagonal sutil que solo se muestra cuando está pausada -->
+      <line class="music-slash" x1="4.5" y1="4.5" x2="19.5" y2="19.5" stroke-width="1.65"/>
     </svg>
     <span class="eq-bars" aria-hidden="true">
       <span></span><span></span><span></span>

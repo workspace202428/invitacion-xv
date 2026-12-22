@@ -830,8 +830,12 @@ body.is-locked {
 }
 
 /* =========================================================================
-   BOTÓN FLOTANTE DE MÚSICA (DISCRETO Y ELEGANTE)
+   BOTÓN FLOTANTE DE MÚSICA (DISCRETO, ELEGANTE Y CON ESTADOS CLAROS)
    ========================================================================= */
+
+.music-fab[hidden] {
+  display: none;
+}
 
 .music-fab {
   position: fixed;
@@ -841,8 +845,8 @@ body.is-locked {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  border: 1px solid rgba(201, 162, 75, 0.58);
-  background: rgba(250, 245, 236, 0.86);
+  border: 1px solid rgba(201, 162, 75, 0.62);
+  background: rgba(250, 245, 236, 0.88);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   color: var(--vino);
@@ -853,12 +857,18 @@ body.is-locked {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  opacity: 0;
+  pointer-events: auto;
+  transition: opacity 0.45s ease, transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
+.music-fab.is-visible {
+  opacity: 1;
+}
+
 .music-fab:hover {
-  transform: scale(1.05);
+  transform: scale(1.06);
   border-color: var(--dorado);
 }
 
@@ -866,15 +876,53 @@ body.is-locked {
   transform: scale(0.94);
 }
 
+.music-fab:focus-visible {
+  outline: 2px solid var(--dorado-champagne);
+  outline-offset: 3px;
+}
+
+/* Estado: reproduciendo (vino + barras doradas animadas) */
 .music-fab.is-playing {
-  background: rgba(90, 16, 33, 0.9);
-  border-color: rgba(230, 202, 133, 0.75);
+  background: rgba(90, 16, 33, 0.92);
+  border-color: rgba(230, 202, 133, 0.8);
   color: var(--dorado-champagne);
+}
+
+/* Estado: navegador bloqueó el autoplay (pulso dorado sutil para invitar a tocar) */
+.music-fab.needs-gesture::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(230, 202, 133, 0.78);
+  pointer-events: none;
+  animation: musicPulse 2s ease-out infinite;
+}
+
+@keyframes musicPulse {
+  0% {
+    transform: scale(0.94);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
 }
 
 .music-icon {
   width: 18px;
   height: 18px;
+}
+
+/* Diagonal sutil visible solo cuando la música está pausada */
+.music-slash {
+  display: none;
+  opacity: 0.9;
+}
+
+.music-fab.is-paused .music-slash {
+  display: block;
 }
 
 .eq-bars {
@@ -949,8 +997,10 @@ body.is-locked {
 
 /* Accesibilidad: respeta preferencia de movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
-  .env-seal::before, .flap-sheen, .eq-bars span, .sparkle { animation: none; }
-  .env-flap, .env-card-peek, .reveal, .page-wrapper, .envelope-overlay {
+  .env-seal::before, .flap-sheen, .eq-bars span, .sparkle, .music-fab.needs-gesture::before {
+    animation: none;
+  }
+  .env-flap, .env-card-peek, .reveal, .page-wrapper, .envelope-overlay, .music-fab {
     transition-duration: 0.01ms !important;
   }
 }
