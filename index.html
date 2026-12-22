@@ -28,212 +28,323 @@
   <audio id="bg-music" preload="auto" loop playsinline></audio>
 
   <!-- =====================================================================
-       PANTALLA INICIAL: SOBRE INTERACTIVO MODERNO CON MONOGRAMA "D"
+       PANTALLA INICIAL: SOBRE FOLIO VERTICAL DE DOBLE PUERTA
        ===================================================================== -->
-  <div class="envelope-overlay" id="envelope-overlay" role="dialog" aria-modal="true" aria-label="Sobre de invitación">
+  <div class="envelope-overlay" id="envelope-overlay" role="dialog" aria-modal="true" aria-label="Portada de invitación de XV años">
+    <!-- Fondo vino que se desvanece suavemente al abrir para mostrar la carta real -->
+    <div class="envelope-backdrop" aria-hidden="true"></div>
+
+    <!-- Destellos dorados que salen desde la unión al abrir -->
     <div class="sparkles-layer" id="sparkles-layer" aria-hidden="true"></div>
 
-    <div class="envelope-stage">
-      <div class="envelope" id="envelope" tabindex="0" role="button" aria-label="Toca la inicial D del sobre para abrir la invitación">
+    <div class="envelope" id="envelope" tabindex="0" role="button" aria-label="Toca el sobre para abrir la invitación de Danae">
 
-        <!-- Pared trasera del sobre -->
-        <div class="env-back" aria-hidden="true"></div>
+      <!-- HOJA / PUERTA IZQUIERDA (ligeramente superpuesta para crear profundidad) -->
+      <div class="env-door door-left" aria-hidden="true">
+        <div class="door-hairline door-hairline-left"></div>
 
-        <!-- Tarjeta interior que emerge al abrir -->
-        <div class="env-card-peek" aria-hidden="true">
-          <div class="peek-inner">
-            <span class="peek-label" id="peek-label">Mis XV Años</span>
-            <p class="peek-name" id="peek-name">Danae</p>
-            <span class="peek-line"></span>
-            <span class="peek-sub" id="peek-sub">Febrero 6, 2027</span>
-          </div>
+        <!-- Identidad editorial superior izquierda: Danae / XV -->
+        <div class="cover-identity">
+          <p class="cover-name" id="cover-name">Danae</p>
+          <p class="cover-xv">XV</p>
         </div>
 
-        <!-- Pliegues modernos aterciopelados del bolsillo con ribete fino champagne -->
-        <div class="env-front" aria-hidden="true">
-          <svg class="env-pocket-svg" viewBox="0 0 300 400" preserveAspectRatio="none">
-            <defs>
-              <clipPath id="pocketClip">
-                <rect x="0" y="0" width="300" height="400" rx="14" ry="14"/>
-              </clipPath>
-              <linearGradient id="pocketGoldFoil" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#F5DFAA"/>
-                <stop offset="50%" stop-color="#C9A24B"/>
-                <stop offset="100%" stop-color="#EAD08E"/>
-              </linearGradient>
-              <linearGradient id="wingLeftGrad" x1="0%" y1="0%" x2="100%" y2="60%">
-                <stop offset="0%" stop-color="#580F20"/>
-                <stop offset="100%" stop-color="#3B0814"/>
-              </linearGradient>
-              <linearGradient id="wingRightGrad" x1="100%" y1="0%" x2="0%" y2="60%">
-                <stop offset="0%" stop-color="#520D1D"/>
-                <stop offset="100%" stop-color="#360612"/>
-              </linearGradient>
-              <linearGradient id="bottomPocketGrad" x1="50%" y1="0%" x2="50%" y2="100%">
-                <stop offset="0%" stop-color="#6A1529"/>
-                <stop offset="42%" stop-color="#520E1F"/>
-                <stop offset="100%" stop-color="#3D0915"/>
-              </linearGradient>
-            </defs>
-
-            <g clip-path="url(#pocketClip)">
-              <!-- Laterales del bolsillo -->
-              <path d="M 0,36 L 156,214 L 0,400 Z" fill="url(#wingLeftGrad)"/>
-              <path d="M 300,36 L 144,214 L 300,400 Z" fill="url(#wingRightGrad)"/>
-
-              <!-- Sombra suave de pliegue bajo la solapa inferior -->
-              <path d="M 0,364 C 52,300 102,240 138,206 Q 150,195 162,206 C 198,240 248,300 300,364" fill="none" stroke="#1C0309" stroke-width="10" opacity="0.22"/>
-
-              <!-- Solapa inferior curva moderna -->
-              <path d="M 0,400 L 0,364 C 52,300 102,240 138,206 Q 150,195 162,206 C 198,240 248,300 300,364 L 300,400 Z" fill="url(#bottomPocketGrad)"/>
-
-              <!-- Ribete fino champagne en el borde curvo -->
-              <path d="M 0,364 C 52,300 102,240 138,206 Q 150,195 162,206 C 198,240 248,300 300,364" fill="none" stroke="url(#pocketGoldFoil)" stroke-width="0.95" opacity="0.55"/>
-
-              <!-- Sombra aterciopelada proyectada por la solapa superior -->
-              <path d="M 0,38 C 15,112 95,190 138,208 Q 150,213 162,208 C 205,190 285,112 300,38" fill="none" stroke="#180207" stroke-width="16" opacity="0.14"/>
-              <path d="M 0,38 C 15,112 95,190 138,208 Q 150,213 162,208 C 205,190 285,112 300,38" fill="none" stroke="#180207" stroke-width="8" opacity="0.18"/>
-              <path d="M 0,38 C 15,112 95,190 138,208 Q 150,213 162,208 C 205,190 285,112 300,38" fill="none" stroke="#180207" stroke-width="3" opacity="0.24"/>
-
-              <!-- Contorno metálico ultra fino -->
-              <rect x="0.75" y="0.75" width="298.5" height="398.5" rx="13.5" fill="none" stroke="url(#pocketGoldFoil)" stroke-width="1" opacity="0.4"/>
-            </g>
-          </svg>
+        <!-- Fecha discreta inferior izquierda para equilibrar la composición -->
+        <div class="cover-date-wrap">
+          <span class="cover-date-line"></span>
+          <p class="cover-date" id="cover-date">Febrero 6, 2027</p>
         </div>
-
-        <!-- Solapa superior curva con filigrana delicada y forro interior sedoso -->
-        <div class="env-flap" aria-hidden="true">
-          <!-- Cara exterior: vino aterciopelado con bordado fino champagne -->
-          <div class="flap-face flap-front">
-            <svg class="flap-svg" viewBox="0 0 300 220" preserveAspectRatio="none">
-              <defs>
-                <path id="flapShapePath" d="M 0,14 Q 0,0 14,0 L 286,0 Q 300,0 300,14 L 300,38 C 285,112 205,190 162,208 Q 150,213 138,208 C 95,190 15,112 0,38 Z"/>
-                <clipPath id="flapFrontClip">
-                  <use href="#flapShapePath"/>
-                </clipPath>
-                <linearGradient id="flapVelvet" x1="50%" y1="0%" x2="50%" y2="100%">
-                  <stop offset="0%" stop-color="#4A0B1B"/>
-                  <stop offset="52%" stop-color="#611226"/>
-                  <stop offset="100%" stop-color="#76192F"/>
-                </linearGradient>
-                <radialGradient id="flapSheenGrad" cx="50%" cy="64%" r="55%">
-                  <stop offset="0%" stop-color="#F6DFAA" stop-opacity="1"/>
-                  <stop offset="100%" stop-color="#F6DFAA" stop-opacity="0"/>
-                </radialGradient>
-                <linearGradient id="flapGoldFoil" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#F5DFAA"/>
-                  <stop offset="48%" stop-color="#C9A24B"/>
-                  <stop offset="100%" stop-color="#F0D796"/>
-                </linearGradient>
-                <linearGradient id="lineFadeL" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#E6CA85" stop-opacity="0"/>
-                  <stop offset="100%" stop-color="#E6CA85" stop-opacity="0.7"/>
-                </linearGradient>
-                <linearGradient id="lineFadeR" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#E6CA85" stop-opacity="0.7"/>
-                  <stop offset="100%" stop-color="#E6CA85" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-
-              <g clip-path="url(#flapFrontClip)">
-                <use href="#flapShapePath" fill="url(#flapVelvet)"/>
-                <rect class="flap-sheen" x="0" y="0" width="300" height="220" fill="url(#flapSheenGrad)"/>
-
-                <!-- Doble ribete ultra fino champagne -->
-                <path d="M 10,36 C 24,106 99,180 140,198 Q 150,202 160,198 C 201,180 276,106 290,36" fill="none" stroke="url(#flapGoldFoil)" stroke-width="0.95" opacity="0.82"/>
-                <path d="M 19,34 C 32,98 104,171 142,188 Q 150,191 158,188 C 196,171 268,98 281,34" fill="none" stroke="#E6CA85" stroke-width="0.55" opacity="0.45"/>
-
-                <!-- Acento superior minimalista -->
-                <line x1="108" y1="48" x2="136" y2="48" stroke="url(#lineFadeL)" stroke-width="0.75"/>
-                <line x1="164" y1="48" x2="192" y2="48" stroke="url(#lineFadeR)" stroke-width="0.75"/>
-                <path d="M 150,40 L 151.9,46.1 L 158,48 L 151.9,49.9 L 150,56 L 148.1,49.9 L 142,48 L 148.1,46.1 Z" fill="#F0D796" opacity="0.85"/>
-
-                <!-- Filigrana fina estilo bordado charro abrazando el monograma (izquierda) -->
-                <g fill="none" stroke="url(#flapGoldFoil)" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
-                  <path d="M 134,158 C 114,152 96,138 82,118"/>
-                  <path d="M 128,150 C 117,142 114,132 120,126 C 125,122 130,127 127,132"/>
-                  <path d="M 114,148 C 103,152 93,148 89,141 C 98,139 107,141 114,148" fill="#E6CA85" fill-opacity="0.1"/>
-                  <path d="M 99,137 C 91,129 88,120 89,112 C 96,117 101,127 99,137" fill="#E6CA85" fill-opacity="0.1"/>
-                  <circle cx="78" cy="113" r="1.35" fill="#F2DCA4" stroke="none"/>
-                  <circle cx="84" cy="105" r="0.9" fill="#E6CA85" stroke="none"/>
-                  <circle cx="123" cy="120" r="1" fill="#F2DCA4" stroke="none"/>
-                </g>
-
-                <!-- Filigrana fina (derecha, espejo exacto) -->
-                <g transform="translate(300,0) scale(-1,1)" fill="none" stroke="url(#flapGoldFoil)" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
-                  <path d="M 134,158 C 114,152 96,138 82,118"/>
-                  <path d="M 128,150 C 117,142 114,132 120,126 C 125,122 130,127 127,132"/>
-                  <path d="M 114,148 C 103,152 93,148 89,141 C 98,139 107,141 114,148" fill="#E6CA85" fill-opacity="0.1"/>
-                  <path d="M 99,137 C 91,129 88,120 89,112 C 96,117 101,127 99,137" fill="#E6CA85" fill-opacity="0.1"/>
-                  <circle cx="78" cy="113" r="1.35" fill="#F2DCA4" stroke="none"/>
-                  <circle cx="84" cy="105" r="0.9" fill="#E6CA85" stroke="none"/>
-                  <circle cx="123" cy="120" r="1" fill="#F2DCA4" stroke="none"/>
-                </g>
-              </g>
-            </svg>
-          </div>
-
-          <!-- Cara interior: forro sedoso champagne-marfil con trama delicada -->
-          <div class="flap-face flap-back">
-            <svg class="flap-svg" viewBox="0 0 300 220" preserveAspectRatio="none">
-              <defs>
-                <clipPath id="flapBackClip">
-                  <path d="M 0,14 Q 0,0 14,0 L 286,0 Q 300,0 300,14 L 300,38 C 285,112 205,190 162,208 Q 150,213 138,208 C 95,190 15,112 0,38 Z"/>
-                </clipPath>
-                <linearGradient id="linerSilk" x1="50%" y1="0%" x2="50%" y2="100%">
-                  <stop offset="0%" stop-color="#F7EFE0"/>
-                  <stop offset="55%" stop-color="#F0E1C1"/>
-                  <stop offset="100%" stop-color="#E2C78E"/>
-                </linearGradient>
-                <pattern id="linerLattice" width="24" height="24" patternUnits="userSpaceOnUse">
-                  <path d="M 12,2 L 22,12 L 12,22 L 2,12 Z" fill="none" stroke="#B69043" stroke-width="0.6" opacity="0.22"/>
-                  <circle cx="12" cy="12" r="1" fill="#B69043" opacity="0.22"/>
-                </pattern>
-              </defs>
-              <g clip-path="url(#flapBackClip)">
-                <rect x="0" y="0" width="300" height="220" fill="url(#linerSilk)"/>
-                <rect x="0" y="0" width="300" height="220" fill="url(#linerLattice)"/>
-                <path d="M 10,36 C 24,106 99,180 140,198 Q 150,202 160,198 C 201,180 276,106 290,36" fill="none" stroke="#B69043" stroke-width="0.9" opacity="0.45"/>
-              </g>
-            </svg>
-          </div>
-        </div>
-
-        <!-- Medallón delicado en vino aterciopelado con monograma caligráfico "D" -->
-        <button type="button" class="env-seal" id="open-envelope-btn" aria-label="Abrir invitación">
-          <svg class="seal-frame-svg" viewBox="0 0 112 112" aria-hidden="true">
-            <defs>
-              <radialGradient id="medallionWine" cx="35%" cy="28%" r="72%">
-                <stop offset="0%" stop-color="#76192F"/>
-                <stop offset="52%" stop-color="#510D1D"/>
-                <stop offset="100%" stop-color="#310610"/>
-              </radialGradient>
-              <linearGradient id="medallionGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#FFF2CC"/>
-                <stop offset="45%" stop-color="#E6CA85"/>
-                <stop offset="100%" stop-color="#BE9640"/>
-              </linearGradient>
-            </defs>
-            <!-- Disco principal vino aterciopelado -->
-            <circle cx="56" cy="56" r="46" fill="url(#medallionWine)"/>
-            <!-- Doble aro fino champagne -->
-            <circle cx="56" cy="56" r="46" fill="none" stroke="url(#medallionGold)" stroke-width="1.35"/>
-            <circle cx="56" cy="56" r="40.5" fill="none" stroke="#F0D898" stroke-width="0.6" stroke-dasharray="1.4 3.4" opacity="0.68"/>
-            <!-- Destellos sutiles norte y sur -->
-            <path d="M56 4.5 L57.4 8.6 L61.5 10 L57.4 11.4 L56 15.5 L54.6 11.4 L50.5 10 L54.6 8.6 Z" fill="#FFF0C4"/>
-            <circle cx="56" cy="102" r="1.5" fill="#E6CA85"/>
-            <!-- Pequeños acentos laterales finos -->
-            <circle cx="10" cy="56" r="1.15" fill="#E6CA85" opacity="0.85"/>
-            <circle cx="102" cy="56" r="1.15" fill="#E6CA85" opacity="0.85"/>
-          </svg>
-
-          <!-- Inicial caligráfica "D" (se sincroniza con inicialesSello en config.js) -->
-          <span class="seal-initials" id="seal-initials">D</span>
-        </button>
-
       </div>
 
-      <p class="env-hint" id="env-hint">Toca el sobre para abrir</p>
+      <!-- HOJA / PUERTA DERECHA (bordado botánico estilo charro en oro champagne) -->
+      <div class="env-door door-right" aria-hidden="true">
+        <div class="door-hairline door-hairline-right"></div>
+
+        <!-- Resplandor suave detrás del arco bordado -->
+        <div class="door-floral-glow"></div>
+
+        <!-- Acento botánico esquina superior derecha -->
+        <svg class="door-corner door-corner-tr" viewBox="0 0 180 180" fill="none">
+          <defs>
+            <linearGradient id="cornerGoldTR" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFF4D2"/>
+              <stop offset="50%" stop-color="#DFBE73"/>
+              <stop offset="100%" stop-color="#A88031"/>
+            </linearGradient>
+            <linearGradient id="cornerPetalTR" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F5DFAA" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#8A1E37" stop-opacity="0.48"/>
+            </linearGradient>
+          </defs>
+
+          <g stroke-linecap="round" stroke-linejoin="round">
+            <!-- Tallos finos curvados desde la esquina -->
+            <path d="M 184,18 C 142,22 108,42 86,82" stroke="url(#cornerGoldTR)" stroke-width="0.95" opacity="0.78"/>
+            <path d="M 156,-4 C 148,38 122,68 88,92" stroke="url(#cornerGoldTR)" stroke-width="0.8" opacity="0.58"/>
+            <path d="M 122,18 C 98,10 74,20 68,36 C 64,46 74,52 80,44" stroke="url(#cornerGoldTR)" stroke-width="0.8" opacity="0.65"/>
+
+            <!-- Flor delicada en esquina -->
+            <g transform="translate(158, 22) rotate(138)">
+              <path d="M0,0 C12,-10 32,-10 46,0 C32,10 12,10 0,0 Z" fill="url(#cornerPetalTR)" stroke="url(#cornerGoldTR)" stroke-width="0.9" transform="rotate(-48)"/>
+              <path d="M0,0 C14,-11 36,-11 52,0 C36,11 14,11 0,0 Z" fill="url(#cornerPetalTR)" stroke="url(#cornerGoldTR)" stroke-width="0.95" transform="rotate(-18)"/>
+              <path d="M0,0 C14,-10 38,-10 54,0 C38,10 14,10 0,0 Z" fill="url(#cornerPetalTR)" stroke="url(#cornerGoldTR)" stroke-width="0.95" transform="rotate(14)"/>
+              <path d="M0,0 C12,-9 30,-9 44,0 C30,9 12,9 0,0 Z" fill="url(#cornerPetalTR)" stroke="url(#cornerGoldTR)" stroke-width="0.9" transform="rotate(44)"/>
+              <line x1="5" y1="0" x2="36" y2="0" stroke="#FFF1C7" stroke-width="0.5" opacity="0.55" transform="rotate(-18)"/>
+              <line x1="5" y1="0" x2="38" y2="0" stroke="#FFF1C7" stroke-width="0.5" opacity="0.55" transform="rotate(14)"/>
+              <circle cx="18" cy="-4" r="1.2" fill="#FFF5D6"/>
+              <circle cx="20" cy="4" r="1.1" fill="#F2DCA4"/>
+            </g>
+
+            <!-- Hojas y botones -->
+            <path d="M0,0 C10,-7 26,-7 36,0 C26,7 10,7 0,0 Z" fill="#D9BFA0" fill-opacity="0.16" stroke="url(#cornerGoldTR)" stroke-width="0.75" transform="translate(116,46) rotate(132)"/>
+            <path d="M0,0 C10,-7 28,-7 38,0 C28,7 10,7 0,0 Z" fill="#E6CA85" fill-opacity="0.2" stroke="url(#cornerGoldTR)" stroke-width="0.8" transform="translate(132,74) rotate(118)"/>
+            <path d="M0,0 C8,-6 22,-6 30,0 C22,6 8,6 0,0 Z" fill="#9B2340" fill-opacity="0.62" stroke="#F5DFAA" stroke-width="0.8" transform="translate(96,62) rotate(160)"/>
+            <path d="M0,0 C8,-5 20,-5 28,0 C20,5 8,5 0,0 Z" fill="#C9A24B" fill-opacity="0.2" stroke="url(#cornerGoldTR)" stroke-width="0.7" transform="translate(154,90) rotate(98)"/>
+
+            <!-- Destellos mínimos -->
+            <circle cx="78" cy="70" r="1.6" fill="#F5DFAA" opacity="0.85"/>
+            <circle cx="62" cy="56" r="1.1" fill="#FFF4D2" opacity="0.7"/>
+            <circle cx="110" cy="96" r="1.3" fill="#E6CA85" opacity="0.75"/>
+            <circle cx="144" cy="116" r="1.05" fill="#F5DFAA" opacity="0.65"/>
+            <path d="M 94,104 L 95.3,107.7 L 99,109 L 95.3,110.3 L 94,114 L 92.7,110.3 L 89,109 L 92.7,107.7 Z" fill="#FFF2CC" opacity="0.78"/>
+          </g>
+        </svg>
+
+        <!-- Arco principal de bordado botánico charro que nace detrás de la unión -->
+        <svg class="door-embroidery-main" viewBox="0 0 240 480" preserveAspectRatio="xMinYMid meet" fill="none">
+          <defs>
+            <linearGradient id="embGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF5D6"/>
+              <stop offset="45%" stop-color="#E6CA85"/>
+              <stop offset="82%" stop-color="#C9A24B"/>
+              <stop offset="100%" stop-color="#9A7328"/>
+            </linearGradient>
+            <linearGradient id="petalMainFill" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stop-color="#6F152A" stop-opacity="0.72"/>
+              <stop offset="52%" stop-color="#B07368" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#F5DFAA" stop-opacity="0.4"/>
+            </linearGradient>
+            <linearGradient id="petalBackFill" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stop-color="#4A0A1A" stop-opacity="0.75"/>
+              <stop offset="65%" stop-color="#8A223B" stop-opacity="0.52"/>
+              <stop offset="100%" stop-color="#DFBE72" stop-opacity="0.28"/>
+            </linearGradient>
+            <linearGradient id="leafChampagne" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#E6CA85" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#F7E5B8" stop-opacity="0.08"/>
+            </linearGradient>
+            <linearGradient id="leafRoseMuted" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#BA8691" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#EEDCC8" stop-opacity="0.1"/>
+            </linearGradient>
+            <linearGradient id="budRubyGold" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#6B1429" stop-opacity="0.88"/>
+              <stop offset="70%" stop-color="#A52845" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#F5DFAA" stop-opacity="0.45"/>
+            </linearGradient>
+
+            <!-- Pétalo ancho estilizado -->
+            <g id="charroPetal">
+              <path d="M 0,0 C 16,-14 42,-13 62,0 C 42,13 16,14 0,0 Z" fill="url(#petalMainFill)" stroke="url(#embGold)" stroke-width="0.95"/>
+              <path d="M 4,0 Q 30,-0.8 53,0" stroke="#FFF3CF" stroke-width="0.55" opacity="0.65"/>
+              <path d="M 14,-2.5 Q 26,-6.5 38,-4" stroke="#F2DCA4" stroke-width="0.38" opacity="0.42"/>
+              <path d="M 14,2.5 Q 26,6.5 38,4" stroke="#F2DCA4" stroke-width="0.38" opacity="0.42"/>
+            </g>
+
+            <!-- Pétalo profundo trasero -->
+            <g id="charroPetalBack">
+              <path d="M 0,0 C 18,-10 48,-9 70,0 C 48,9 18,10 0,0 Z" fill="url(#petalBackFill)" stroke="url(#embGold)" stroke-width="0.72" opacity="0.85"/>
+              <path d="M 8,0 L 58,0" stroke="#E6CA85" stroke-width="0.42" opacity="0.42"/>
+            </g>
+
+            <!-- Hoja bordada dorada -->
+            <g id="charroLeaf">
+              <path d="M 0,0 C 12,-9 32,-8 46,0 C 32,8 12,9 0,0 Z" fill="url(#leafChampagne)" stroke="url(#embGold)" stroke-width="0.82"/>
+              <line x1="3" y1="0" x2="40" y2="0" stroke="#F5DFAA" stroke-width="0.5" opacity="0.6"/>
+            </g>
+
+            <!-- Hoja suave rose-champagne -->
+            <g id="charroLeafSoft">
+              <path d="M 0,0 C 11,-8 30,-8 42,0 C 30,8 11,8 0,0 Z" fill="url(#leafRoseMuted)" stroke="#E6C99E" stroke-width="0.65" opacity="0.85"/>
+              <line x1="3" y1="0" x2="36" y2="0" stroke="#F2DEC4" stroke-width="0.4" opacity="0.5"/>
+            </g>
+
+            <!-- Botón floral vino-oro -->
+            <g id="charroBud">
+              <path d="M 0,0 C 9,-7 23,-7 32,0 C 23,7 9,7 0,0 Z" fill="url(#budRubyGold)" stroke="#F5DFAA" stroke-width="0.85"/>
+              <path d="M 6,0 Q 17,0 26,0" stroke="#FFF2CE" stroke-width="0.42" opacity="0.5"/>
+            </g>
+
+            <!-- Flor protagonista (mitad que florece hacia la derecha desde la costura) -->
+            <g id="heroBlossom">
+              <use href="#charroPetalBack" transform="rotate(-64)"/>
+              <use href="#charroPetalBack" transform="rotate(-24)"/>
+              <use href="#charroPetalBack" transform="rotate(24)"/>
+              <use href="#charroPetalBack" transform="rotate(64)"/>
+              <use href="#charroPetal" transform="rotate(-44) scale(0.92)"/>
+              <use href="#charroPetal" transform="rotate(-14) scale(1.02)"/>
+              <use href="#charroPetal" transform="rotate(14) scale(1.02)"/>
+              <use href="#charroPetal" transform="rotate(44) scale(0.92)"/>
+              <use href="#charroPetal" transform="scale(1.12)"/>
+              <!-- Estambres finos con perlas champagne -->
+              <g stroke="#F5DFAA" stroke-width="0.65" opacity="0.9">
+                <path d="M 10,0 Q 24,-12 38,-14"/>
+                <path d="M 10,0 Q 26,-5 42,-5"/>
+                <path d="M 10,0 Q 26,5 42,5"/>
+                <path d="M 10,0 Q 24,12 38,14"/>
+              </g>
+              <circle cx="38" cy="-14" r="1.75" fill="#FFF6DC"/>
+              <circle cx="42" cy="-5" r="1.85" fill="#FFF6DC"/>
+              <circle cx="42" cy="5" r="1.85" fill="#FFF6DC"/>
+              <circle cx="38" cy="14" r="1.75" fill="#FFF6DC"/>
+            </g>
+          </defs>
+
+          <!-- Todo centrado exactamente en la costura izquierda (x=0, y=240) -->
+          <g transform="translate(0, 240)" stroke-linecap="round" stroke-linejoin="round">
+
+            <!-- ===== RAMA Y VOLUTAS SUPERIORES ===== -->
+            <g id="arcUpperBranch">
+              <!-- Tallo principal arqueado -->
+              <path d="M 2,-36 C 44,-66 84,-114 68,-170 C 58,-200 32,-216 4,-226" stroke="url(#embGold)" stroke-width="1.05" opacity="0.86"/>
+              <!-- Segundo tallo fino paralelo -->
+              <path d="M 10,-22 C 62,-42 104,-86 112,-130" stroke="url(#embGold)" stroke-width="0.72" opacity="0.58"/>
+              <!-- Voluta estilo bordado charro -->
+              <path d="M 60,-94 C 94,-98 118,-78 112,-54 C 106,-36 88,-38 90,-52 C 92,-62 102,-60 103,-52" stroke="url(#embGold)" stroke-width="0.88" opacity="0.82"/>
+              <path d="M 48,-154 C 66,-168 88,-160 85,-142 C 83,-130 70,-130 70,-140" stroke="url(#embGold)" stroke-width="0.78" opacity="0.72"/>
+              <!-- Borde fino de arco luminoso punteado -->
+              <path d="M 14,-214 C 76,-196 124,-146 140,-84" stroke="#E6CA85" stroke-width="0.55" stroke-dasharray="1.5 5.5" opacity="0.58"/>
+
+              <!-- Hojas a lo largo del arco superior -->
+              <use href="#charroLeafSoft" transform="translate(64,-128) rotate(-42) scale(0.95)"/>
+              <use href="#charroLeaf" transform="translate(56,-146) rotate(-78) scale(0.86)"/>
+              <use href="#charroLeafSoft" transform="translate(36,-186) rotate(-92) scale(0.76)"/>
+              <use href="#charroLeaf" transform="translate(18,-204) rotate(-110) scale(0.62)"/>
+              <use href="#charroLeaf" transform="translate(92,-68) rotate(-16) scale(0.92)"/>
+              <use href="#charroLeafSoft" transform="translate(106,-34) rotate(-6) scale(0.78)"/>
+
+              <!-- Botones vino con filo dorado -->
+              <use href="#charroBud" transform="translate(76,-106) rotate(-32) scale(0.96)"/>
+              <use href="#charroBud" transform="translate(46,-176) rotate(-72) scale(0.8)"/>
+              <use href="#charroBud" transform="translate(110,-122) rotate(-52) scale(0.74)"/>
+              <use href="#charroBud" transform="translate(16,-218) rotate(-84) scale(0.68)"/>
+
+              <!-- Flor superior diagonal -->
+              <use href="#heroBlossom" transform="translate(6,-76) rotate(-30) scale(0.78)"/>
+
+              <!-- Perlas, puntitos y destellos finos -->
+              <circle cx="128" cy="-102" r="1.7" fill="#FFF5D6" opacity="0.88"/>
+              <circle cx="138" cy="-68" r="1.3" fill="#E6CA85" opacity="0.72"/>
+              <circle cx="118" cy="-148" r="1.4" fill="#F5DFAA" opacity="0.8"/>
+              <circle cx="94" cy="-176" r="1.8" fill="#FFF5D6" opacity="0.82"/>
+              <circle cx="62" cy="-206" r="1.25" fill="#E6CA85" opacity="0.75"/>
+              <circle cx="152" cy="-42" r="1.45" fill="#F5DFAA" opacity="0.7"/>
+              <circle cx="164" cy="-20" r="1.05" fill="#FFF5D6" opacity="0.58"/>
+              <path d="M 148,-90 L 149.4,-86.4 L 153,-85 L 149.4,-83.6 L 148,-80 L 146.6,-83.6 L 143,-85 L 146.6,-86.4 Z" fill="#FFF3CF" opacity="0.82"/>
+              <path d="M 96,-196 L 97,-193 L 100,-192 L 97,-191 L 96,-188 L 95,-191 L 92,-192 L 95,-193 Z" fill="#F5DFAA" opacity="0.75"/>
+            </g>
+
+            <!-- ===== RAMA Y VOLUTAS INFERIORES (ESPEJO EXACTO) ===== -->
+            <use href="#arcUpperBranch" transform="scale(1, -1)"/>
+
+            <!-- ===== HOJAS Y BOTÓN CENTRALES ===== -->
+            <use href="#charroLeafSoft" transform="translate(88,-16) rotate(-8) scale(1.06)"/>
+            <use href="#charroLeafSoft" transform="translate(88,16) rotate(8) scale(1.06)"/>
+            <use href="#charroLeaf" transform="translate(114,0) scale(1.05)"/>
+            <use href="#charroBud" transform="translate(154,0) scale(0.82)"/>
+            <circle cx="196" cy="0" r="1.65" fill="#FFF5D6" opacity="0.85"/>
+            <circle cx="178" cy="-14" r="1.1" fill="#E6CA85" opacity="0.65"/>
+            <circle cx="178" cy="14" r="1.1" fill="#E6CA85" opacity="0.65"/>
+
+            <!-- ===== FLOR PROTAGONISTA EN EL CENTRO ===== -->
+            <use href="#heroBlossom" transform="translate(2, 0) scale(1.18)"/>
+
+            <!-- Acento mínimo en borde de diamante central -->
+            <path d="M 176,-4 L 177.2,-0.8 L 180.5,0 L 177.2,0.8 L 176,4 L 174.8,0.8 L 171.5,0 L 174.8,-0.8 Z" fill="#FFF5D6" opacity="0.82"/>
+          </g>
+        </svg>
+
+        <!-- Acento botánico esquina inferior derecha (espejo de la superior) -->
+        <svg class="door-corner door-corner-br" viewBox="0 0 180 180" fill="none">
+          <defs>
+            <linearGradient id="cornerGoldBR" x1="100%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#FFF4D2"/>
+              <stop offset="50%" stop-color="#DFBE73"/>
+              <stop offset="100%" stop-color="#A88031"/>
+            </linearGradient>
+            <linearGradient id="cornerPetalBR" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#F5DFAA" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#8A1E37" stop-opacity="0.48"/>
+            </linearGradient>
+          </defs>
+          <g transform="translate(0, 180) scale(1, -1)" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 184,18 C 142,22 108,42 86,82" stroke="url(#cornerGoldBR)" stroke-width="0.95" opacity="0.78"/>
+            <path d="M 156,-4 C 148,38 122,68 88,92" stroke="url(#cornerGoldBR)" stroke-width="0.8" opacity="0.58"/>
+            <path d="M 122,18 C 98,10 74,20 68,36 C 64,46 74,52 80,44" stroke="url(#cornerGoldBR)" stroke-width="0.8" opacity="0.65"/>
+            <g transform="translate(158, 22) rotate(138)">
+              <path d="M0,0 C12,-10 32,-10 46,0 C32,10 12,10 0,0 Z" fill="url(#cornerPetalBR)" stroke="url(#cornerGoldBR)" stroke-width="0.9" transform="rotate(-48)"/>
+              <path d="M0,0 C14,-11 36,-11 52,0 C36,11 14,11 0,0 Z" fill="url(#cornerPetalBR)" stroke="url(#cornerGoldBR)" stroke-width="0.95" transform="rotate(-18)"/>
+              <path d="M0,0 C14,-10 38,-10 54,0 C38,10 14,10 0,0 Z" fill="url(#cornerPetalBR)" stroke="url(#cornerGoldBR)" stroke-width="0.95" transform="rotate(14)"/>
+              <path d="M0,0 C12,-9 30,-9 44,0 C30,9 12,9 0,0 Z" fill="url(#cornerPetalBR)" stroke="url(#cornerGoldBR)" stroke-width="0.9" transform="rotate(44)"/>
+              <line x1="5" y1="0" x2="36" y2="0" stroke="#FFF1C7" stroke-width="0.5" opacity="0.55" transform="rotate(-18)"/>
+              <line x1="5" y1="0" x2="38" y2="0" stroke="#FFF1C7" stroke-width="0.5" opacity="0.55" transform="rotate(14)"/>
+              <circle cx="18" cy="-4" r="1.2" fill="#FFF5D6"/>
+              <circle cx="20" cy="4" r="1.1" fill="#F2DCA4"/>
+            </g>
+            <path d="M0,0 C10,-7 26,-7 36,0 C26,7 10,7 0,0 Z" fill="#D9BFA0" fill-opacity="0.16" stroke="url(#cornerGoldBR)" stroke-width="0.75" transform="translate(116,46) rotate(132)"/>
+            <path d="M0,0 C10,-7 28,-7 38,0 C28,7 10,7 0,0 Z" fill="#E6CA85" fill-opacity="0.2" stroke="url(#cornerGoldBR)" stroke-width="0.8" transform="translate(132,74) rotate(118)"/>
+            <path d="M0,0 C8,-6 22,-6 30,0 C22,6 8,6 0,0 Z" fill="#9B2340" fill-opacity="0.62" stroke="#F5DFAA" stroke-width="0.8" transform="translate(96,62) rotate(160)"/>
+            <path d="M0,0 C8,-5 20,-5 28,0 C20,5 8,5 0,0 Z" fill="#C9A24B" fill-opacity="0.2" stroke="url(#cornerGoldBR)" stroke-width="0.7" transform="translate(154,90) rotate(98)"/>
+            <circle cx="78" cy="70" r="1.6" fill="#F5DFAA" opacity="0.85"/>
+            <circle cx="62" cy="56" r="1.1" fill="#FFF4D2" opacity="0.7"/>
+            <circle cx="110" cy="96" r="1.3" fill="#E6CA85" opacity="0.75"/>
+            <circle cx="144" cy="116" r="1.05" fill="#F5DFAA" opacity="0.65"/>
+            <path d="M 94,104 L 95.3,107.7 L 99,109 L 95.3,110.3 L 94,114 L 92.7,110.3 L 89,109 L 92.7,107.7 Z" fill="#FFF2CC" opacity="0.78"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- MEDALLÓN CENTRAL CON MONOGRAMA "D" Y TEXTO CURVO "TOCA PARA ABRIR" -->
+      <button type="button" class="env-seal" id="open-envelope-btn" aria-label="Toca para abrir la invitación">
+        <svg class="seal-frame-svg" viewBox="0 0 180 180" aria-hidden="true">
+          <defs>
+            <radialGradient id="medallionWine" cx="35%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#7B1B32"/>
+              <stop offset="52%" stop-color="#4F0C1C"/>
+              <stop offset="100%" stop-color="#29040D"/>
+            </radialGradient>
+            <linearGradient id="medallionGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF5D6"/>
+              <stop offset="46%" stop-color="#E6CA85"/>
+              <stop offset="100%" stop-color="#B88E38"/>
+            </linearGradient>
+            <!-- Arco circular exacto r=59 alrededor del centro (90,90) para el texto curvo -->
+            <path id="sealTextArc" d="M 32.3,102.3 A 59,59 0 0,1 121.3,40.0" fill="none"/>
+          </defs>
+
+          <!-- Texto curvo fino abrazando el arco superior izquierdo -->
+          <text class="seal-arc-text" fill="#F5DFAA" font-size="9.2" letter-spacing="1.45">
+            <textPath href="#sealTextArc" startOffset="48%" text-anchor="middle">TOCA PARA ABRIR</textPath>
+          </text>
+
+          <!-- Disco principal vino aterciopelado -->
+          <circle cx="90" cy="90" r="43" fill="url(#medallionWine)"/>
+          <!-- Doble aro fino champagne -->
+          <circle cx="90" cy="90" r="43" fill="none" stroke="url(#medallionGold)" stroke-width="1.3"/>
+          <circle cx="90" cy="90" r="37.5" fill="none" stroke="#F0D898" stroke-width="0.6" stroke-dasharray="1.3 3.2" opacity="0.72"/>
+
+          <!-- Destellos sutiles en los cuatro puntos cardinales -->
+          <path d="M90 42 L91.2 45.8 L95 47 L91.2 48.2 L90 52 L88.8 48.2 L85 47 L88.8 45.8 Z" fill="#FFF2CC"/>
+          <circle cx="90" cy="133" r="1.45" fill="#E6CA85"/>
+          <circle cx="47" cy="90" r="1.15" fill="#E6CA85" opacity="0.88"/>
+          <circle cx="133" cy="90" r="1.15" fill="#E6CA85" opacity="0.88"/>
+        </svg>
+
+        <!-- Inicial caligráfica "D" (se sincroniza con inicialesSello en config.js) -->
+        <span class="seal-initials" id="seal-initials">D</span>
+      </button>
+
+      <span class="sr-only" id="env-hint">Toca el sobre para abrir</span>
     </div>
   </div>
 

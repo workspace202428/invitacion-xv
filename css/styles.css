@@ -52,8 +52,21 @@ body.is-locked {
   height: 100dvh;
 }
 
+/* Texto solo para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* =========================================================================
-   PANTALLA INICIAL: SOBRE INTERACTIVO MODERNO
+   PANTALLA INICIAL: SOBRE FOLIO VERTICAL DE DOBLE PUERTA
    ========================================================================= */
 
 .envelope-overlay {
@@ -61,190 +74,259 @@ body.is-locked {
   inset: 0;
   z-index: 1000;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  padding: 20px;
-  background:
-    radial-gradient(circle at 50% 42%, rgba(230, 202, 133, 0.16) 0%, rgba(118, 25, 47, 0.25) 28%, transparent 56%),
-    radial-gradient(circle at 50% 35%, #651226 0%, #440918 52%, var(--vino-profundo) 100%);
-  transition: opacity 0.85s ease, visibility 0.85s ease;
+  align-items: stretch;
   overflow: hidden;
+  transition: visibility 0.2s ease 1.45s;
 }
 
 .envelope-overlay.is-hidden {
-  opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
 
-.envelope-stage {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 28px;
+/* Fondo independiente para que al abrir las puertas se vea directamente la carta */
+.envelope-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(230, 202, 133, 0.12) 0%, rgba(118, 25, 47, 0.22) 34%, transparent 64%),
+    radial-gradient(ellipse at top, #621125 0%, #3F0816 55%, var(--vino-profundo) 100%);
+  transition: opacity 0.85s ease 0.3s;
 }
 
-/* Proporción folio 3:4 adaptable */
+.envelope-overlay.is-opening-bg .envelope-backdrop {
+  opacity: 0;
+}
+
+/* Contenedor principal del folio (pantalla completa en celular, 520px en PC) */
 .envelope {
   position: relative;
-  width: min(86vw, 350px, 48dvh);
-  aspect-ratio: 3 / 4;
-  perspective: 1500px;
+  z-index: 2;
+  width: 100%;
+  max-width: 520px;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  perspective: 1600px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow:
+    0 0 60px rgba(10, 1, 4, 0.55),
+    0 0 0 1px rgba(230, 202, 133, 0.16);
+  transition: box-shadow 0.5s ease 0.35s;
+}
+
+.envelope.is-opening {
+  box-shadow: none;
+  cursor: default;
 }
 
 .envelope:focus-visible {
   outline: 2px solid var(--dorado-champagne);
-  outline-offset: 8px;
-  border-radius: 16px;
+  outline-offset: -4px;
 }
 
-.envelope:not(.is-opening):hover {
-  transform: translateY(-4px);
-}
-
-/* Pared trasera con sombra profunda */
-.env-back {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: 14px;
-  background: linear-gradient(160deg, #430A18 0%, #2E0510 100%);
-  box-shadow:
-    0 28px 56px rgba(10, 1, 4, 0.62),
-    0 10px 24px rgba(10, 1, 4, 0.4),
-    0 0 0 1px rgba(230, 202, 133, 0.18);
-}
-
-/* Tarjeta interior que emerge suavemente */
-.env-card-peek {
-  position: absolute;
-  inset: 8% 7%;
-  z-index: 2;
-  border-radius: 8px;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(230, 202, 133, 0.18), transparent 65%),
-    var(--marfil);
-  border: 1px solid rgba(201, 162, 75, 0.72);
-  box-shadow: 0 10px 28px rgba(20, 3, 8, 0.35);
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 18% 12% 10%;
-  text-align: center;
-  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
-}
-
-.peek-inner {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.peek-label {
-  font-family: var(--font-display);
-  font-size: clamp(0.64rem, 2.2vw, 0.76rem);
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--dorado-sombra);
-}
-
-.peek-name {
-  font-family: var(--font-script);
-  font-size: clamp(2rem, 8vw, 2.6rem);
-  line-height: 1.1;
-  color: var(--vino);
-}
-
-.peek-line {
-  width: 44px;
-  height: 1px;
-  background: var(--dorado);
-  margin: 2px 0;
-}
-
-.peek-sub {
-  font-family: var(--font-display);
-  font-size: clamp(0.66rem, 2.3vw, 0.76rem);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--texto-suave);
-}
-
-/* Bolsillo frontal SVG */
-.env-front {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  border-radius: 14px;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.env-pocket-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-/* Solapa superior curva con giro 3D */
-.env-flap {
+/* Puertas base con textura fina vertical acanalada en terciopelo vino */
+.env-door {
   position: absolute;
   top: 0;
+  bottom: 0;
+  width: 50.2%;
+  overflow: hidden;
+  will-change: transform;
+  transition: transform 1.25s cubic-bezier(0.62, 0.04, 0.22, 1) 0.18s;
+}
+
+/* Puerta izquierda (superpuesta con sombra y filo champagne en la costura) */
+.door-left {
   left: 0;
-  width: 100%;
-  height: 55%;
-  z-index: 4;
-  transform-origin: top center;
-  transform-style: preserve-3d;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, z-index 0s linear 0.48s;
+  z-index: 3;
+  transform-origin: left center;
+  background-color: #4D0C1C;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 232, 190, 0.022) 0px,
+      rgba(255, 232, 190, 0.022) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(ellipse at 18% 12%, rgba(230, 202, 133, 0.12) 0%, transparent 50%),
+    linear-gradient(155deg, #631326 0%, #4E0D1D 48%, #340612 100%);
+  border-right: 1px solid rgba(230, 202, 133, 0.52);
+  box-shadow:
+    10px 0 28px rgba(8, 1, 4, 0.62),
+    2px 0 6px rgba(8, 1, 4, 0.42),
+    inset -1px 0 0 rgba(255, 240, 200, 0.14);
+}
+
+/* Puerta derecha (sostiene el bordado botánico estilo charro) */
+.door-right {
+  right: 0;
+  z-index: 2;
+  transform-origin: right center;
+  background-color: #430A18;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 232, 190, 0.018) 0px,
+      rgba(255, 232, 190, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(circle at 0% 50%, rgba(230, 202, 133, 0.11) 0%, rgba(118, 25, 47, 0.18) 38%, transparent 72%),
+    linear-gradient(205deg, #571022 0%, #420917 52%, #2B050F 100%);
+}
+
+/* Filetes ultra finos interiores para enlazar con el marco doble de la tarjeta */
+.door-hairline {
+  position: absolute;
+  top: clamp(12px, 2.2vh, 18px);
+  bottom: clamp(12px, 2.2vh, 18px);
   pointer-events: none;
 }
 
-.flap-face {
+.door-hairline-left {
+  left: clamp(12px, 2.6vw, 18px);
+  right: 0;
+  border-top: 1px solid rgba(230, 202, 133, 0.22);
+  border-bottom: 1px solid rgba(230, 202, 133, 0.22);
+  border-left: 1px solid rgba(230, 202, 133, 0.22);
+}
+
+.door-hairline-right {
+  left: 0;
+  right: clamp(12px, 2.6vw, 18px);
+  border-top: 1px solid rgba(230, 202, 133, 0.22);
+  border-bottom: 1px solid rgba(230, 202, 133, 0.22);
+  border-right: 1px solid rgba(230, 202, 133, 0.22);
+}
+
+/* Resplandor cálido detrás del arco bordado */
+.door-floral-glow {
   position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  left: -40px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(190px, 85%, 280px);
+  height: clamp(320px, 68vh, 520px);
+  background: radial-gradient(ellipse at 25% 50%, rgba(230, 202, 133, 0.14) 0%, rgba(155, 35, 64, 0.14) 42%, transparent 74%);
+  pointer-events: none;
 }
 
-.flap-back {
-  transform: rotateX(180deg);
+/* Identidad editorial en puerta izquierda: Danae / XV */
+.cover-identity {
+  position: absolute;
+  top: clamp(30px, 7.5vh, 66px);
+  left: clamp(20px, 6.2vw, 40px);
+  right: 10px;
+  text-align: left;
+  pointer-events: none;
+  z-index: 2;
 }
 
-.flap-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
+.cover-name {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.55rem, 11.2vw, 4.1rem);
+  line-height: 1.05;
+  color: #F2DCA4;
+  padding-right: 0.08em;
+  filter: drop-shadow(0 3px 10px rgba(15, 2, 6, 0.55));
 }
 
-.flap-sheen {
-  opacity: 0.05;
-  animation: flapSheen 5.5s ease-in-out infinite;
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .cover-name {
+    background: linear-gradient(155deg, #FFF7DF 8%, #E9CD88 52%, #C49A3E 94%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
-@keyframes flapSheen {
-  0%, 100% { opacity: 0.03; }
-  50% { opacity: 0.12; }
+.cover-xv {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.45rem, 6vw, 2.2rem);
+  line-height: 1;
+  letter-spacing: 0.28em;
+  color: rgba(245, 223, 170, 0.88);
+  margin-top: -6px;
+  margin-left: clamp(24px, 7vw, 52px);
+  text-shadow: 0 2px 10px rgba(15, 2, 6, 0.45);
 }
 
-/* Medallón refinado con monograma caligráfico "D" */
+/* Fecha sutil en la parte inferior izquierda */
+.cover-date-wrap {
+  position: absolute;
+  bottom: clamp(28px, 6.2vh, 52px);
+  left: clamp(20px, 6.2vw, 40px);
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cover-date-line {
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(230, 202, 133, 0.85), rgba(230, 202, 133, 0.15));
+}
+
+.cover-date {
+  font-family: var(--font-display);
+  font-size: clamp(0.55rem, 2.15vw, 0.68rem);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(245, 223, 170, 0.78);
+  white-space: nowrap;
+}
+
+/* Bordado botánico estilo charro en puerta derecha */
+.door-embroidery-main {
+  position: absolute;
+  left: -1px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 102%;
+  max-height: 76%;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(14, 2, 6, 0.42));
+}
+
+.door-corner {
+  position: absolute;
+  right: 0;
+  width: clamp(92px, 46%, 168px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 10px rgba(14, 2, 6, 0.36));
+}
+
+.door-corner-tr {
+  top: 0;
+}
+
+.door-corner-br {
+  bottom: 0;
+}
+
+/* Medallón central con monograma "D" y texto curvo "TOCA PARA ABRIR" */
 .env-seal {
   position: absolute;
-  top: 52%;
+  top: 50%;
   left: 50%;
   z-index: 5;
   transform: translate(-50%, -50%);
-  width: clamp(82px, 23vw, 96px);
-  height: clamp(82px, 23vw, 96px);
+  width: clamp(88px, 24vw, 108px);
+  height: clamp(88px, 24vw, 108px);
   padding: 0;
   border: none;
   border-radius: 50%;
@@ -257,15 +339,15 @@ body.is-locked {
   transition: opacity 0.32s ease, transform 0.32s ease;
 }
 
-/* Halo fino luminoso que invita a tocar la "D" */
+/* Halo fino que respira e invita a tocar la "D" */
 .env-seal::before {
   content: "";
   position: absolute;
-  inset: 7px;
+  inset: 3px;
   border-radius: 50%;
-  border: 1px solid rgba(245, 223, 170, 0.6);
+  border: 1px solid rgba(245, 223, 170, 0.58);
   pointer-events: none;
-  animation: sealHalo 2.7s ease-out infinite;
+  animation: sealHalo 2.8s ease-out infinite;
 }
 
 @keyframes sealHalo {
@@ -274,55 +356,66 @@ body.is-locked {
     opacity: 0.72;
   }
   100% {
-    transform: scale(1.38);
+    transform: scale(1.36);
     opacity: 0;
   }
 }
 
+/* SVG sobresale del botón para sostener limpiamente el texto curvo */
 .seal-frame-svg {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 8px 18px rgba(14, 2, 6, 0.55));
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 192%;
+  height: 192%;
+  overflow: visible;
   pointer-events: none;
+  filter: drop-shadow(0 8px 18px rgba(10, 1, 4, 0.62));
   transition: transform 0.3s ease;
 }
 
+.seal-arc-text {
+  font-family: var(--font-display);
+  font-weight: 500;
+  text-transform: uppercase;
+  filter: drop-shadow(0 1px 3px rgba(10, 1, 4, 0.85));
+}
+
 .env-seal:hover .seal-frame-svg {
-  transform: scale(1.04);
+  transform: translate(-50%, -50%) scale(1.035);
 }
 
 .env-seal:hover .seal-initials {
-  transform: translate(-1px, 2px) scale(1.05);
+  transform: translate(-2px, 2px) scale(1.05);
 }
 
-/* Letra "D" caligráfica en oro champagne luminoso */
+/* Inicial caligráfica "D" en oro champagne luminoso */
 .seal-initials {
   position: relative;
   z-index: 2;
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: clamp(2.85rem, 11vw, 3.45rem);
+  font-size: clamp(2.8rem, 11vw, 3.5rem);
   line-height: 1;
   color: #F2DCA4;
   padding-right: 0.08em;
-  transform: translate(-1px, 2px);
+  transform: translate(-2px, 2px);
   pointer-events: none;
   transition: transform 0.3s ease;
-  filter: drop-shadow(0 2px 6px rgba(24, 3, 8, 0.55));
+  filter: drop-shadow(0 2px 6px rgba(18, 2, 7, 0.6));
 }
 
 @supports (-webkit-background-clip: text) or (background-clip: text) {
   .seal-initials {
-    background: linear-gradient(155deg, #FFF6DB 10%, #E8CC86 52%, #C49A3E 92%);
+    background: linear-gradient(155deg, #FFF7DF 10%, #E8CC86 52%, #C49A3E 94%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 }
 
-/* Estado abierto del sobre */
+/* Animación de apertura: ambas puertas se separan suavemente con ligera profundidad */
 .envelope.is-opening .env-seal {
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.82);
@@ -334,38 +427,20 @@ body.is-locked {
   opacity: 0;
 }
 
-.envelope.is-opening .env-flap {
-  transform: rotateX(176deg);
-  z-index: 1;
+.envelope.is-opening .door-left {
+  transform: translateX(-104%) rotateY(-18deg);
 }
 
-.envelope.is-opening .env-card-peek {
-  transform: translateY(-30%) scale(1.015);
+.envelope.is-opening .door-right {
+  transform: translateX(104%) rotateY(18deg);
 }
 
-/* Tipografía de la pantalla inicial armonizada con la tarjeta interior (Cinzel) */
-.env-hint {
-  font-family: var(--font-display);
-  font-size: clamp(0.7rem, 2.5vw, 0.8rem);
-  font-weight: 400;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--dorado-champagne);
-  opacity: 0.9;
-  text-align: center;
-  transition: opacity 0.4s ease;
-}
-
-.envelope-overlay.is-fading-hint .env-hint {
-  opacity: 0;
-}
-
-/* Destellos dorados sutiles al abrir */
+/* Destellos dorados sutiles que nacen en la costura al abrir */
 .sparkles-layer {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 3;
+  z-index: 6;
 }
 
 .sparkle {
@@ -375,7 +450,7 @@ body.is-locked {
   border-radius: 50%;
   background: radial-gradient(circle, #FFF7DC 0%, var(--dorado-champagne) 55%, transparent 100%);
   opacity: 0;
-  animation: sparkleFloat 1.5s ease-out forwards;
+  animation: sparkleFloat 1.55s ease-out forwards;
 }
 
 @keyframes sparkleFloat {
@@ -396,8 +471,8 @@ body.is-locked {
   align-items: flex-start;
   padding: clamp(16px, 4vw, 40px) clamp(12px, 3vw, 24px) 92px;
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.9s ease, transform 0.9s ease;
+  transform: translateY(10px);
+  transition: opacity 0.65s ease, transform 0.85s ease;
 }
 
 .page-wrapper.is-visible {
@@ -979,6 +1054,25 @@ body.is-locked {
 
 /* Ajustes finos para pantallas muy estrechas (320px–360px) */
 @media (max-width: 360px) {
+  .cover-identity,
+  .cover-date-wrap {
+    left: 14px;
+  }
+
+  .cover-name {
+    font-size: 2.35rem;
+  }
+
+  .cover-xv {
+    margin-left: 18px;
+    font-size: 1.32rem;
+  }
+
+  .cover-date {
+    font-size: 0.52rem;
+    letter-spacing: 0.12em;
+  }
+
   .invitation-card {
     padding-left: 20px;
     padding-right: 20px;
@@ -997,10 +1091,10 @@ body.is-locked {
 
 /* Accesibilidad: respeta preferencia de movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
-  .env-seal::before, .flap-sheen, .eq-bars span, .sparkle, .music-fab.needs-gesture::before {
+  .env-seal::before, .eq-bars span, .sparkle, .music-fab.needs-gesture::before {
     animation: none;
   }
-  .env-flap, .env-card-peek, .reveal, .page-wrapper, .envelope-overlay, .music-fab {
+  .env-door, .envelope-backdrop, .reveal, .page-wrapper, .envelope-overlay, .music-fab {
     transition-duration: 0.01ms !important;
   }
 }

@@ -1,5 +1,5 @@
 /* =========================================================================
-   LÓGICA INTERACTIVA: SOBRE, MÚSICA, FAMILIA, CONTADOR Y LUGARES
+   LÓGICA INTERACTIVA: SOBRE DOBLE PUERTA, MÚSICA, FAMILIA, CONTADOR Y LUGARES
    ========================================================================= */
 
 (function () {
@@ -75,17 +75,16 @@
 
     document.title = `${etiqueta} — ${nombre}`;
 
-    // Vista previa dentro del sobre
-    setText("peek-label", etiqueta);
-    setText("peek-name", nombre);
-    setText("peek-sub", fechaTxt);
+    // Portada en las puertas del sobre folio
+    setText("cover-name", nombre);
+    setText("cover-date", fechaTxt);
     setText("env-hint", cfg.textoAbrirSobre, "Toca el sobre para abrir");
 
     // Monograma caligráfico en el sello del sobre (por defecto "D")
     const inicial = String(cfg.inicialesSello || "D").trim() || "D";
     setText("seal-initials", inicial, "D");
 
-    // Portada
+    // Portada de la tarjeta interior
     setText("etiqueta-superior", etiqueta);
     setText("mensaje-invitacion", cfg.mensajeInvitacion);
     setText("nombre-quinceanera", nombre);
@@ -306,13 +305,13 @@
   const rawFade = Number(musicaCfg.fadeInMs);
   const fadeInMs = Number.isFinite(rawFade) ? Math.min(5000, Math.max(0, rawFade)) : 1800;
 
-  let userPaused = false;          // true solo cuando el invitado la pausa manualmente
-  let autoplayBlocked = false;     // true si el navegador bloqueó el inicio automático
-  let audioLoadFailed = false;     // true si no existe o no se pudo leer el archivo .mp3
-  let playInFlight = false;        // evita llamadas encimadas a audio.play()
-  let hasStartedOnce = false;      // distingue primer inicio vs. reanudar desde pausa
-  let pendingBlockedToast = false; // muestra el aviso cuando termine de abrir el sobre
-  let pendingFade = null;          // { from, to, duration } consumido una sola vez
+  let userPaused = false;
+  let autoplayBlocked = false;
+  let audioLoadFailed = false;
+  let playInFlight = false;
+  let hasStartedOnce = false;
+  let pendingBlockedToast = false;
+  let pendingFade = null;
   let fadeTimer = null;
 
   function restoreVolume() {
@@ -320,7 +319,7 @@
     try {
       audio.volume = targetVolume;
     } catch (_) {
-      // Algunos navegadores móviles (como Safari en iOS) controlan el volumen desde el dispositivo
+      // Algunos navegadores móviles (como Safari en iOS) gestionan el volumen desde el teléfono
     }
   }
 
@@ -586,7 +585,7 @@
   }
 
   /* -----------------------------------------------------------------------
-     4. APERTURA ANIMADA DEL SOBRE
+     4. APERTURA ANIMADA DE LAS DOS PUERTAS DEL FOLIO
      ----------------------------------------------------------------------- */
   const envelope = document.getElementById("envelope");
   const openBtn = document.getElementById("open-envelope-btn");
@@ -598,17 +597,17 @@
     if (!sparklesLayer) return;
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const total = 14;
+    const total = 16;
     for (let i = 0; i < total; i++) {
       const dot = document.createElement("span");
       dot.className = "sparkle";
       const angle = (Math.PI * 2 * i) / total + Math.random() * 0.3;
-      const dist = 80 + Math.random() * 140;
-      dot.style.left = `${45 + Math.random() * 10}%`;
-      dot.style.top = `${42 + Math.random() * 10}%`;
+      const dist = 65 + Math.random() * 145;
+      dot.style.left = `${49 + Math.random() * 2}%`;
+      dot.style.top = `${47 + Math.random() * 6}%`;
       dot.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
-      dot.style.setProperty("--dy", `${Math.sin(angle) * dist - 40}px`);
-      dot.style.animationDelay = `${0.25 + Math.random() * 0.35}s`;
+      dot.style.setProperty("--dy", `${Math.sin(angle) * dist - 28}px`);
+      dot.style.animationDelay = `${0.08 + Math.random() * 0.28}s`;
       sparklesLayer.appendChild(dot);
     }
   }
@@ -636,19 +635,22 @@
     if (isOpened) return;
     isOpened = true;
 
-    // Dispara la música en el mismo gesto del usuario (síncrono, antes del setTimeout)
+    // Dispara la música en el mismo gesto del usuario (síncrono, antes de cualquier espera)
     tryStartMusicFromGesture();
 
-    overlay.classList.add("is-fading-hint");
+    // Asegura que la carta real arranque desde arriba y visible justo detrás de las puertas
+    window.scrollTo(0, 0);
+    mainPage.setAttribute("aria-hidden", "false");
+    mainPage.classList.add("is-visible");
+    const heroSection = mainPage.querySelector(".hero.reveal");
+    if (heroSection) heroSection.classList.add("in-view");
+
+    overlay.classList.add("is-opening-bg");
     envelope.classList.add("is-opening");
     launchSparkles();
 
     setTimeout(() => {
       document.body.classList.remove("is-locked");
-      window.scrollTo(0, 0);
-
-      mainPage.setAttribute("aria-hidden", "false");
-      mainPage.classList.add("is-visible");
       overlay.classList.add("is-hidden");
 
       showMusicButton();
@@ -658,7 +660,7 @@
       }
 
       revealInvitationSections();
-    }, 1550);
+    }, 1480);
   }
 
   if (openBtn) {
