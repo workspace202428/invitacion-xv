@@ -65,7 +65,8 @@ body.is-locked {
   justify-content: center;
   padding: 20px;
   background:
-    radial-gradient(circle at 50% 40%, #6D1428 0%, var(--vino) 45%, var(--vino-profundo) 100%);
+    radial-gradient(circle at 50% 42%, rgba(230, 202, 133, 0.16) 0%, rgba(118, 25, 47, 0.25) 28%, transparent 56%),
+    radial-gradient(circle at 50% 35%, #651226 0%, #440918 52%, #24040C 100%);
   transition: opacity 0.85s ease, visibility 0.85s ease;
   overflow: hidden;
 }
@@ -82,58 +83,60 @@ body.is-locked {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: 26px;
 }
 
-/* Proporción 3:4 exacta en cualquier celular, tablet o computadora */
+/* Proporción elegante folio 3:4 adaptable a cualquier celular */
 .envelope {
   position: relative;
-  width: min(86vw, 370px, 50dvh);
+  width: min(86vw, 350px, 48dvh);
   aspect-ratio: 3 / 4;
-  perspective: 1400px;
+  perspective: 1500px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  filter: drop-shadow(0 24px 36px rgba(15, 2, 6, 0.55));
-  transition: transform 0.35s ease;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .envelope:focus-visible {
   outline: 2px solid var(--dorado-champagne);
   outline-offset: 8px;
-  border-radius: 6px;
+  border-radius: 16px;
 }
 
 .envelope:not(.is-opening):hover {
   transform: translateY(-4px);
 }
 
-/* Pared trasera */
+/* Pared trasera con sombra profunda (sin filter en padre 3D para evitar fallos en iPhone) */
 .env-back {
   position: absolute;
   inset: 0;
   z-index: 0;
-  border-radius: 6px;
-  background: linear-gradient(160deg, #490B19 0%, #370712 100%);
-  border: 1px solid rgba(201, 162, 75, 0.35);
+  border-radius: 14px;
+  background: linear-gradient(160deg, #430A18 0%, #2E0510 100%);
+  box-shadow:
+    0 28px 56px rgba(10, 1, 4, 0.62),
+    0 10px 24px rgba(10, 1, 4, 0.4),
+    0 0 0 1px rgba(230, 202, 133, 0.18);
 }
 
-/* Tarjeta interior que emerge al abrir */
+/* Tarjeta interior que emerge suavemente */
 .env-card-peek {
   position: absolute;
-  inset: 6% 7%;
+  inset: 8% 7%;
   z-index: 2;
-  border-radius: 4px;
+  border-radius: 8px;
   background:
-    radial-gradient(circle at 50% 0%, rgba(230, 202, 133, 0.14), transparent 65%),
+    radial-gradient(circle at 50% 0%, rgba(230, 202, 133, 0.18), transparent 65%),
     var(--marfil);
-  border: 1.5px solid var(--dorado);
-  box-shadow: 0 8px 24px rgba(25, 4, 9, 0.35);
+  border: 1px solid rgba(201, 162, 75, 0.7);
+  box-shadow: 0 10px 28px rgba(20, 3, 8, 0.35);
   display: flex;
   align-items: flex-start;
   justify-content: center;
   padding: 18% 12% 10%;
   text-align: center;
-  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
 }
 
 .peek-inner {
@@ -172,44 +175,23 @@ body.is-locked {
   color: var(--texto-suave);
 }
 
-/* Pliegues frontales del sobre */
+/* Bolsillo frontal SVG */
 .env-front {
   position: absolute;
   inset: 0;
   z-index: 3;
-  border-radius: 6px;
+  border-radius: 14px;
   overflow: hidden;
   pointer-events: none;
 }
 
-.fold {
-  position: absolute;
-  inset: 0;
-}
-
-.fold-left {
-  background: linear-gradient(125deg, #570F20 0%, #480A19 100%);
-  clip-path: polygon(0 0, 52% 52%, 0 100%);
-}
-
-.fold-right {
-  background: linear-gradient(235deg, #520D1D 0%, #410916 100%);
-  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
-}
-
-.fold-bottom {
-  background: linear-gradient(0deg, #4D0C1B 0%, #641326 85%);
-  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
-}
-
-.env-seams {
-  position: absolute;
-  inset: 0;
+.env-pocket-svg {
   width: 100%;
   height: 100%;
+  display: block;
 }
 
-/* Solapa superior con giro 3D */
+/* Solapa superior curva con giro 3D */
 .env-flap {
   position: absolute;
   top: 0;
@@ -219,99 +201,131 @@ body.is-locked {
   z-index: 4;
   transform-origin: top center;
   transform-style: preserve-3d;
-  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s linear 0.42s;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, z-index 0s linear 0.48s;
   pointer-events: none;
 }
 
 .flap-face {
   position: absolute;
   inset: 0;
-  clip-path: polygon(0 0, 100% 0, 50% 97%);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
-.flap-front {
-  background: linear-gradient(180deg, #6A1428 0%, #4E0C1C 100%);
-}
-
 .flap-back {
-  background: linear-gradient(180deg, #C79F46 0%, #E7CE8A 55%, #B8913A 100%);
   transform: rotateX(180deg);
 }
 
-.flap-embroidery {
+.flap-svg {
   width: 100%;
   height: 100%;
   display: block;
 }
 
-/* Sello dorado central */
+.flap-sheen {
+  opacity: 0.05;
+  animation: flapSheen 5.5s ease-in-out infinite;
+}
+
+@keyframes flapSheen {
+  0%, 100% { opacity: 0.03; }
+  50% { opacity: 0.12; }
+}
+
+/* Sello orgánico de lacre en oro champagne */
 .env-seal {
   position: absolute;
-  top: 52%;
+  top: 51%;
   left: 50%;
   z-index: 5;
   transform: translate(-50%, -50%);
-  width: clamp(68px, 19vw, 80px);
-  height: clamp(68px, 19vw, 80px);
+  width: clamp(74px, 21vw, 88px);
+  height: clamp(74px, 21vw, 88px);
+  border: none;
   border-radius: 50%;
-  border: 2px solid #F6E2A5;
-  background: radial-gradient(circle at 32% 28%, #F4DF9F 0%, #D4AE54 42%, #9F7A2F 100%);
-  box-shadow:
-    0 8px 20px rgba(20, 3, 7, 0.5),
-    inset 0 2px 6px rgba(255, 248, 220, 0.65),
-    inset 0 -3px 8px rgba(92, 62, 14, 0.45);
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  animation: sealPulse 2.4s ease-in-out infinite;
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  transition: opacity 0.32s ease, transform 0.32s ease;
 }
 
-.seal-ring,
-.seal-ornament {
+/* Halo suave invitando a tocar el sello */
+.env-seal::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 220, 164, 0.65);
+  pointer-events: none;
+  animation: sealHalo 2.6s ease-out infinite;
+}
+
+@keyframes sealHalo {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+}
+
+.seal-wax-svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  filter: drop-shadow(0 8px 14px rgba(15, 2, 6, 0.52));
+  transition: transform 0.28s ease;
+}
+
+.env-seal:hover .seal-wax-svg {
+  transform: scale(1.04);
+}
+
+.seal-ornament {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .seal-initials {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 1.15rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   color: var(--vino);
-  text-shadow: 0 1px 0 rgba(255, 244, 210, 0.6);
-}
-
-@keyframes sealPulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); }
-  50% { transform: translate(-50%, -50%) scale(1.06); }
+  text-shadow: 0 1px 0 rgba(255, 245, 214, 0.65);
 }
 
 /* Estado abierto del sobre */
 .envelope.is-opening .env-seal {
-  animation: none;
   opacity: 0;
-  transform: translate(-50%, -50%) scale(0.7);
+  transform: translate(-50%, -50%) scale(0.8);
   pointer-events: none;
 }
 
+.envelope.is-opening .env-seal::before {
+  animation: none;
+  opacity: 0;
+}
+
 .envelope.is-opening .env-flap {
-  transform: rotateX(174deg);
+  transform: rotateX(176deg);
   z-index: 1;
 }
 
 .envelope.is-opening .env-card-peek {
-  transform: translateY(-28%);
+  transform: translateY(-30%) scale(1.015);
 }
-
 .env-hint {
   font-family: var(--font-serif);
   font-style: italic;

@@ -32,12 +32,12 @@
     <div class="sparkles-layer" id="sparkles-layer" aria-hidden="true"></div>
 
     <div class="envelope-stage">
-      <div class="envelope" id="envelope" tabindex="0" role="button" aria-label="Toca el sobre para abrir la invitación">
+     <div class="envelope" id="envelope" tabindex="0" role="button" aria-label="Toca el sobre para abrir la invitación">
 
         <!-- Pared trasera del sobre -->
         <div class="env-back" aria-hidden="true"></div>
 
-        <!-- Tarjeta interior que se asoma al abrir -->
+        <!-- Tarjeta interior que emerge al abrir -->
         <div class="env-card-peek" aria-hidden="true">
           <div class="peek-inner">
             <span class="peek-label" id="peek-label">Mis XV Años</span>
@@ -47,78 +47,194 @@
           </div>
         </div>
 
-        <!-- Pliegues frontales (izquierdo, derecho e inferior) con costuras doradas -->
+        <!-- Pliegues modernos aterciopelados del bolsillo con ribete fino champagne -->
         <div class="env-front" aria-hidden="true">
-          <div class="fold fold-left"></div>
-          <div class="fold fold-right"></div>
-          <div class="fold fold-bottom"></div>
-          <svg class="env-seams" viewBox="0 0 300 400" preserveAspectRatio="none">
-            <rect x="4" y="4" width="292" height="392" rx="4" fill="none" stroke="#C9A24B" stroke-width="1" opacity="0.45"/>
-            <path d="M 0,400 L 150,192 L 300,400" fill="none" stroke="#E6CA85" stroke-width="1.2" opacity="0.55"/>
-            <path d="M 12,400 L 150,206 L 288,400" fill="none" stroke="#C9A24B" stroke-width="0.9" stroke-dasharray="2 5" opacity="0.45"/>
+          <svg class="env-pocket-svg" viewBox="0 0 300 400" preserveAspectRatio="none">
+            <defs>
+              <clipPath id="pocketClip">
+                <rect x="0" y="0" width="300" height="400" rx="14" ry="14"/>
+              </clipPath>
+              <linearGradient id="pocketGoldFoil" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F5DFAA"/>
+                <stop offset="50%" stop-color="#C9A24B"/>
+                <stop offset="100%" stop-color="#EAD08E"/>
+              </linearGradient>
+              <linearGradient id="wingLeftGrad" x1="0%" y1="0%" x2="100%" y2="60%">
+                <stop offset="0%" stop-color="#580F20"/>
+                <stop offset="100%" stop-color="#3B0814"/>
+              </linearGradient>
+              <linearGradient id="wingRightGrad" x1="100%" y1="0%" x2="0%" y2="60%">
+                <stop offset="0%" stop-color="#520D1D"/>
+                <stop offset="100%" stop-color="#360612"/>
+              </linearGradient>
+              <linearGradient id="bottomPocketGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stop-color="#6A1529"/>
+                <stop offset="42%" stop-color="#520E1F"/>
+                <stop offset="100%" stop-color="#3D0915"/>
+              </linearGradient>
+            </defs>
+
+            <g clip-path="url(#pocketClip)">
+              <!-- Laterales del bolsillo -->
+              <path d="M 0,36 L 156,214 L 0,400 Z" fill="url(#wingLeftGrad)"/>
+              <path d="M 300,36 L 144,214 L 300,400 Z" fill="url(#wingRightGrad)"/>
+
+              <!-- Sombra suave de pliegue bajo el bolsillo inferior -->
+              <path d="M 0,364 C 52,300 102,240 138,206 Q 150,195 162,206 C 198,240 248,300 300,364" fill="none" stroke="#1C0309" stroke-width="10" opacity="0.22"/>
+
+              <!-- Solapa inferior curva moderna -->
+              <path d="M 0,400 L 0,364 C 52,300 102,240 138,206 Q 150,195 162,206 C 198,240 248,300 300,364 L 300,400 Z" fill="url(#bottomPocketGrad)"/>
+
+              <!-- Ribete fino champagne en el borde curvo del bolsillo -->
+              <path d="M 0,364 C 52,300 102,240 138,206 Q 150,195 162,206 C 198,240 248,300 300,364" fill="none" stroke="url(#pocketGoldFoil)" stroke-width="0.95" opacity="0.55"/>
+
+              <!-- Sombra aterciopelada proyectada por la solapa superior -->
+              <path d="M 0,38 C 15,112 95,190 138,208 Q 150,213 162,208 C 205,190 285,112 300,38" fill="none" stroke="#180207" stroke-width="16" opacity="0.14"/>
+              <path d="M 0,38 C 15,112 95,190 138,208 Q 150,213 162,208 C 205,190 285,112 300,38" fill="none" stroke="#180207" stroke-width="8" opacity="0.18"/>
+              <path d="M 0,38 C 15,112 95,190 138,208 Q 150,213 162,208 C 205,190 285,112 300,38" fill="none" stroke="#180207" stroke-width="3" opacity="0.24"/>
+
+              <!-- Contorno metálico ultra fino del sobre -->
+              <rect x="0.75" y="0.75" width="298.5" height="398.5" rx="13.5" fill="none" stroke="url(#pocketGoldFoil)" stroke-width="1" opacity="0.4"/>
+            </g>
           </svg>
         </div>
 
-        <!-- Solapa superior con bordado estilo charro y forro dorado -->
+        <!-- Solapa superior curva con filigrana delicada y forro interior sedoso -->
         <div class="env-flap" aria-hidden="true">
-          <!-- Cara exterior vino con greca y filigrana dorada -->
+          <!-- Cara exterior: vino aterciopelado con bordado fino champagne -->
           <div class="flap-face flap-front">
-            <svg class="flap-embroidery" viewBox="0 0 300 220" preserveAspectRatio="none">
+            <svg class="flap-svg" viewBox="0 0 300 220" preserveAspectRatio="none">
               <defs>
-                <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#E6CA85"/>
-                  <stop offset="50%" stop-color="#C9A24B"/>
-                  <stop offset="100%" stop-color="#E6CA85"/>
+                <path id="flapShapePath" d="M 0,14 Q 0,0 14,0 L 286,0 Q 300,0 300,14 L 300,38 C 285,112 205,190 162,208 Q 150,213 138,208 C 95,190 15,112 0,38 Z"/>
+                <clipPath id="flapFrontClip">
+                  <use href="#flapShapePath"/>
+                </clipPath>
+                <linearGradient id="flapVelvet" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stop-color="#4A0B1B"/>
+                  <stop offset="52%" stop-color="#611226"/>
+                  <stop offset="100%" stop-color="#76192F"/>
+                </linearGradient>
+                <radialGradient id="flapSheenGrad" cx="50%" cy="64%" r="55%">
+                  <stop offset="0%" stop-color="#F6DFAA" stop-opacity="1"/>
+                  <stop offset="100%" stop-color="#F6DFAA" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="flapGoldFoil" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F5DFAA"/>
+                  <stop offset="48%" stop-color="#C9A24B"/>
+                  <stop offset="100%" stop-color="#F0D796"/>
+                </linearGradient>
+                <linearGradient id="lineFadeL" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#E6CA85" stop-opacity="0"/>
+                  <stop offset="100%" stop-color="#E6CA85" stop-opacity="0.7"/>
+                </linearGradient>
+                <linearGradient id="lineFadeR" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#E6CA85" stop-opacity="0.7"/>
+                  <stop offset="100%" stop-color="#E6CA85" stop-opacity="0"/>
                 </linearGradient>
               </defs>
-              <!-- Ribete fino exterior -->
-              <path d="M 2,1 L 150,210 L 298,1" fill="none" stroke="url(#goldStroke)" stroke-width="2" opacity="0.9"/>
-              <!-- Punteado tipo chaquira / bordado -->
-              <path d="M 17,2 L 150,190 L 283,2" fill="none" stroke="#E6CA85" stroke-width="2" stroke-dasharray="1.5 7" stroke-linecap="round" opacity="0.85"/>
-              <!-- Filigrana izquierda -->
-              <g fill="none" stroke="url(#goldStroke)" stroke-width="1.4" stroke-linecap="round" opacity="0.88">
-                <path d="M 32,20 C 26,34 40,42 50,33 C 56,28 52,20 46,23"/>
-                <path d="M 52,48 C 46,62 60,72 72,62 C 78,56 74,47 67,51"/>
-                <path d="M 74,78 C 68,94 84,104 95,93 C 102,86 96,77 89,82"/>
-                <path d="M 97,112 C 92,126 107,136 118,125 C 123,120 119,112 112,116"/>
-                <path d="M 122,146 C 118,158 130,165 138,157"/>
-                <circle cx="38" cy="14" r="1.6" fill="#E6CA85"/>
-                <circle cx="62" cy="42" r="1.6" fill="#E6CA85"/>
-                <circle cx="84" cy="72" r="1.6" fill="#E6CA85"/>
-                <circle cx="107" cy="105" r="1.6" fill="#E6CA85"/>
-              </g>
-              <!-- Filigrana derecha (espejo exacto) -->
-              <g transform="translate(300,0) scale(-1,1)" fill="none" stroke="url(#goldStroke)" stroke-width="1.4" stroke-linecap="round" opacity="0.88">
-                <path d="M 32,20 C 26,34 40,42 50,33 C 56,28 52,20 46,23"/>
-                <path d="M 52,48 C 46,62 60,72 72,62 C 78,56 74,47 67,51"/>
-                <path d="M 74,78 C 68,94 84,104 95,93 C 102,86 96,77 89,82"/>
-                <path d="M 97,112 C 92,126 107,136 118,125 C 123,120 119,112 112,116"/>
-                <path d="M 122,146 C 118,158 130,165 138,157"/>
-                <circle cx="38" cy="14" r="1.6" fill="#E6CA85"/>
-                <circle cx="62" cy="42" r="1.6" fill="#E6CA85"/>
-                <circle cx="84" cy="72" r="1.6" fill="#E6CA85"/>
-                <circle cx="107" cy="105" r="1.6" fill="#E6CA85"/>
+
+              <g clip-path="url(#flapFrontClip)">
+                <use href="#flapShapePath" fill="url(#flapVelvet)"/>
+
+                <!-- Destello sutil aterciopelado -->
+                <rect class="flap-sheen" x="0" y="0" width="300" height="220" fill="url(#flapSheenGrad)"/>
+
+                <!-- Doble ribete ultra fino champagne -->
+                <path d="M 10,36 C 24,106 99,180 140,198 Q 150,202 160,198 C 201,180 276,106 290,36" fill="none" stroke="url(#flapGoldFoil)" stroke-width="0.95" opacity="0.82"/>
+                <path d="M 19,34 C 32,98 104,171 142,188 Q 150,191 158,188 C 196,171 268,98 281,34" fill="none" stroke="#E6CA85" stroke-width="0.55" opacity="0.45"/>
+
+                <!-- Acento superior minimalista -->
+                <line x1="108" y1="48" x2="136" y2="48" stroke="url(#lineFadeL)" stroke-width="0.75"/>
+                <line x1="164" y1="48" x2="192" y2="48" stroke="url(#lineFadeR)" stroke-width="0.75"/>
+                <path d="M 150,40 L 151.9,46.1 L 158,48 L 151.9,49.9 L 150,56 L 148.1,49.9 L 142,48 L 148.1,46.1 Z" fill="#F0D796" opacity="0.85"/>
+
+                <!-- Filigrana fina estilo bordado charro coronando el sello (izquierda) -->
+                <g fill="none" stroke="url(#flapGoldFoil)" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+                  <path d="M 140,162 C 118,158 98,144 84,124"/>
+                  <path d="M 134,154 C 122,146 118,136 124,130 C 129,126 134,131 131,136"/>
+                  <path d="M 118,152 C 107,156 97,152 93,145 C 102,143 111,145 118,152" fill="#E6CA85" fill-opacity="0.1"/>
+                  <path d="M 102,141 C 94,133 91,124 92,116 C 99,121 104,131 102,141" fill="#E6CA85" fill-opacity="0.1"/>
+                  <circle cx="80" cy="119" r="1.35" fill="#F2DCA4" stroke="none"/>
+                  <circle cx="86" cy="111" r="0.9" fill="#E6CA85" stroke="none"/>
+                  <circle cx="128" cy="124" r="1" fill="#F2DCA4" stroke="none"/>
+                </g>
+
+                <!-- Filigrana fina (derecha, espejo exacto) -->
+                <g transform="translate(300,0) scale(-1,1)" fill="none" stroke="url(#flapGoldFoil)" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+                  <path d="M 140,162 C 118,158 98,144 84,124"/>
+                  <path d="M 134,154 C 122,146 118,136 124,130 C 129,126 134,131 131,136"/>
+                  <path d="M 118,152 C 107,156 97,152 93,145 C 102,143 111,145 118,152" fill="#E6CA85" fill-opacity="0.1"/>
+                  <path d="M 102,141 C 94,133 91,124 92,116 C 99,121 104,131 102,141" fill="#E6CA85" fill-opacity="0.1"/>
+                  <circle cx="80" cy="119" r="1.35" fill="#F2DCA4" stroke="none"/>
+                  <circle cx="86" cy="111" r="0.9" fill="#E6CA85" stroke="none"/>
+                  <circle cx="128" cy="124" r="1" fill="#F2DCA4" stroke="none"/>
+                </g>
               </g>
             </svg>
           </div>
-          <!-- Cara interior dorada visible al abrirse la solapa -->
-          <div class="flap-face flap-back"></div>
+
+          <!-- Cara interior: forro sedoso champagne-marfil con trama delicada -->
+          <div class="flap-face flap-back">
+            <svg class="flap-svg" viewBox="0 0 300 220" preserveAspectRatio="none">
+              <defs>
+                <clipPath id="flapBackClip">
+                  <path d="M 0,14 Q 0,0 14,0 L 286,0 Q 300,0 300,14 L 300,38 C 285,112 205,190 162,208 Q 150,213 138,208 C 95,190 15,112 0,38 Z"/>
+                </clipPath>
+                <linearGradient id="linerSilk" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stop-color="#F7EFE0"/>
+                  <stop offset="55%" stop-color="#F0E1C1"/>
+                  <stop offset="100%" stop-color="#E2C78E"/>
+                </linearGradient>
+                <pattern id="linerLattice" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 12,2 L 22,12 L 12,22 L 2,12 Z" fill="none" stroke="#B69043" stroke-width="0.6" opacity="0.22"/>
+                  <circle cx="12" cy="12" r="1" fill="#B69043" opacity="0.22"/>
+                </pattern>
+              </defs>
+              <g clip-path="url(#flapBackClip)">
+                <rect x="0" y="0" width="300" height="220" fill="url(#linerSilk)"/>
+                <rect x="0" y="0" width="300" height="220" fill="url(#linerLattice)"/>
+                <path d="M 10,36 C 24,106 99,180 140,198 Q 150,202 160,198 C 201,180 276,106 290,36" fill="none" stroke="#B69043" stroke-width="0.9" opacity="0.45"/>
+              </g>
+            </svg>
+          </div>
         </div>
 
-        <!-- Sello dorado interactivo -->
+        <!-- Sello orgánico tipo lacre en oro champagne -->
         <button type="button" class="env-seal" id="open-envelope-btn" aria-label="Abrir invitación">
-          <svg class="seal-ring" viewBox="0 0 80 80" aria-hidden="true">
-            <circle cx="40" cy="40" r="35" fill="none" stroke="#6B4C15" stroke-width="1.2" opacity="0.55"/>
-            <circle cx="40" cy="40" r="31" fill="none" stroke="#FFF1C2" stroke-width="1" stroke-dasharray="1.5 4" opacity="0.8"/>
+          <svg class="seal-wax-svg" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <radialGradient id="waxOuter" cx="35%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#FFF5D6"/>
+                <stop offset="38%" stop-color="#E7CA81"/>
+                <stop offset="76%" stop-color="#C39A44"/>
+                <stop offset="100%" stop-color="#9A7427"/>
+              </radialGradient>
+              <radialGradient id="waxInner" cx="62%" cy="68%" r="65%">
+                <stop offset="0%" stop-color="#F1D896"/>
+                <stop offset="60%" stop-color="#D4AE57"/>
+                <stop offset="100%" stop-color="#AE8631"/>
+              </radialGradient>
+            </defs>
+            <!-- Silueta orgánica de sello de lacre -->
+            <path d="M 50,3 C 58,2 66,7 74,10 C 82,13 88,20 92,29 C 96,38 98,47 96,57 C 94,67 90,77 82,84 C 74,91 64,95 53,96 C 42,97 31,94 22,87 C 13,80 7,70 5,59 C 3,48 5,36 10,26 C 15,16 24,10 34,6 C 40,4 45,3 50,3 Z" fill="url(#waxOuter)"/>
+            <!-- Borde superior iluminado y fondo hundido -->
+            <circle cx="50" cy="50" r="35.5" fill="none" stroke="#FFF8DE" stroke-width="0.9" opacity="0.6"/>
+            <circle cx="50" cy="50" r="34.5" fill="url(#waxInner)"/>
+            <circle cx="50" cy="50" r="31" fill="none" stroke="#7E5918" stroke-width="0.7" opacity="0.34"/>
           </svg>
-          <!-- Estrella ornamental charra (visible si no hay iniciales en config.js) -->
-          <svg class="seal-ornament" id="seal-ornament" viewBox="0 0 80 80" aria-hidden="true">
-            <g fill="#5A1021" opacity="0.82">
-              <path d="M40 16 L43.5 34 L62 40 L43.5 46 L40 64 L36.5 46 L18 40 L36.5 34 Z"/>
-              <path d="M40 24 L42 36 L52 28 L44 38 L56 40 L44 42 L52 52 L42 44 L40 56 L38 44 L28 52 L36 42 L24 40 L36 38 L28 28 L38 36 Z" opacity="0.6"/>
-              <circle cx="40" cy="40" r="4" fill="#F2D98D"/>
+
+          <!-- Emblema delicado de estrella celestial (visible si no hay iniciales en config.js) -->
+          <svg class="seal-ornament" id="seal-ornament" viewBox="0 0 100 100" aria-hidden="true">
+            <g fill="none" stroke="#5A1021" stroke-linecap="round" stroke-linejoin="round" opacity="0.82">
+              <path d="M 50,27 L 53.6,45.2 L 73,50 L 53.6,54.8 L 50,73 L 46.4,54.8 L 27,50 L 46.4,45.2 Z" fill="#5A1021" fill-opacity="0.78" stroke="none"/>
+              <line x1="38" y1="38" x2="43.5" y2="43.5" stroke-width="1"/>
+              <line x1="62" y1="38" x2="56.5" y2="43.5" stroke-width="1"/>
+              <line x1="38" y1="62" x2="43.5" y2="56.5" stroke-width="1"/>
+              <line x1="62" y1="62" x2="56.5" y2="56.5" stroke-width="1"/>
+              <circle cx="50" cy="50" r="2.8" fill="#F5DFAA" stroke="none"/>
             </g>
           </svg>
+
           <!-- Monograma opcional (visible si llenas inicialesSello en config.js) -->
           <span class="seal-initials" id="seal-initials" hidden></span>
         </button>
